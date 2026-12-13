@@ -23,10 +23,21 @@ jobs:
             - name: 📦 Build project
               run: npm run build
 
+            - name: 🧹 Normalizar host do FTP
+              id: ftp
+              env:
+                  RAW_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+              run: |
+                  server="$(echo "$RAW_SERVER" | tr -d '[:space:]' | sed -E 's#^s?ftps?://##; s#/.*$##; s#:[0-9]+$##')"
+                  echo "::add-mask::$server"
+                  echo "server=$server" >> "$GITHUB_OUTPUT"
+
             - name: 🚀 Deploy via FTP
               uses: SamKirkland/FTP-Deploy-Action@v4.3.5
               with:
-                  server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+                  server: ${{ steps.ftp.outputs.server }}
+                  port: 21
+                  timeout: 120000
                   username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
                   password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
                   local-dir: ./dist/doc-estudo/browser/
