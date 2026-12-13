@@ -1,0 +1,54 @@
+import { AiButton } from "@aiandralves/ai-ui";
+import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
+import { subjectMeta } from "@core/pipes";
+import { AiHeading } from "@core/ui";
+import { TpLesson, tpLessonMap } from "@domain/enums";
+import { PeriodFacade } from "@infra/facades";
+
+import { Quiz } from "../../components";
+import { BeforeChristLesson, FractionLesson, RomanNumeralLesson } from "../../lessons";
+
+@Component({
+    selector: "app-lesson-period",
+    imports: [AiButton, AiHeading, Quiz, FractionLesson, RomanNumeralLesson, BeforeChristLesson],
+    template: `
+        @if (lesson(); as lesson) {
+            <div class="main">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <ai-heading [icon]="icon()" [iconClass]="meta().tone.text" [title]="lesson.title" [description]="lesson.description" />
+                    <ai-button icon="arrow-down" variant="outline" class="self-start sm:self-auto" (click)="scrollToQuiz()">Ir para as questões</ai-button>
+                </div>
+
+                @switch (lesson.id) {
+                    @case (lessons.Fraction) {
+                        <app-fraction-lesson />
+                    }
+                    @case (lessons.RomanNumeral) {
+                        <app-roman-numeral-lesson />
+                    }
+                    @case (lessons.BeforeChrist) {
+                        <app-before-christ-lesson />
+                    }
+                }
+
+                <h2 id="quiz" class="scroll-mt-4 font-title text-xl font-bold text-primary">{{ lesson.quiz.title }} · {{ lesson.quiz.questions.length }}</h2>
+                <app-quiz [set]="lesson.quiz" />
+            </div>
+        }
+    `,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class LessonPeriodPage {
+    #facade = inject(PeriodFacade);
+
+    readonly lessonId = input.required<TpLesson>();
+
+    protected readonly lessons = TpLesson;
+    protected readonly lesson = computed(() => this.#facade.period().lessons.find(item => item.id === this.lessonId()) ?? null);
+    protected readonly meta = computed(() => subjectMeta(this.lesson()?.subject));
+    protected readonly icon = computed(() => tpLessonMap.get(this.lessonId())?.icon ?? "lightbulb");
+
+    protected scrollToQuiz(): void {
+        document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" });
+    }
+}

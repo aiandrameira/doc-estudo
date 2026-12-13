@@ -1,0 +1,47 @@
+<div class="main">
+    @if (exam.exam(); as data) {
+    <ai-heading icon="timer" [title]="data.title" [description]="data.quiz.description ?? ''" />
+
+    @if (!exam.started() && !exam.graded()) {
+    <section class="flex flex-col gap-4 rounded-2xl border border-border bg-background p-5">
+        <h2 class="font-title text-lg font-bold text-primary">Antes de começar</h2>
+        <ul class="flex list-disc flex-col gap-1.5 pl-5 text-primary">
+            <li><strong>{{ data.durationMinutes / 60 }}h</strong> de prova, com {{ data.quiz.questions.length }} questões.</li>
+            <li>Sem consultar o livro ou o caderno.</li>
+            <li>Precisa parar? Use o botão <strong>Pausar</strong>: o tempo para e as questões ficam escondidas até continuar.</li>
+            <li>O gabarito com explicações aparece quando finalizar. A meta é {{ data.goal }} acertos.</li>
+        </ul>
+        <ai-button size="lg" icon="play" [full]="true" (click)="exam.start()">Começar simulado</ai-button>
+    </section>
+    } @else { @if (!exam.graded()) {
+    <div class="sticky top-0 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-background/95 p-3 shadow-sm backdrop-blur">
+        <div class="flex flex-col">
+            <span class="text-xs font-bold text-muted-foreground">{{ exam.running() ? "Tempo restante" : "Tempo pausado" }}</span>
+            <span class="font-code text-2xl font-bold tabular-nums" [class]="lowTime() ? 'text-red-600' : exam.running() ? 'text-primary' : 'text-muted-foreground'"
+                >{{ clock() }}</span
+            >
+        </div>
+        <div class="flex min-w-32 flex-1 flex-col gap-1.5">
+            <span class="text-xs font-bold text-muted-foreground">Respondidas: {{ status()?.answered }} de {{ status()?.total }}</span>
+            <ai-progress-bar [progress]="percent()" size="sm" />
+        </div>
+        <div class="flex w-full gap-2 sm:w-auto">
+            <ai-button class="flex-1 sm:flex-none" [variant]="exam.running() ? 'outline' : 'primary'" [icon]="exam.running() ? 'pause' : 'play'" (click)="exam.togglePause()">
+                {{ exam.running() ? "Pausar" : "Continuar" }}
+            </ai-button>
+            <ai-button class="flex-1 sm:flex-none" icon="flag" (click)="finish()">Finalizar</ai-button>
+        </div>
+    </div>
+    } @if (!exam.running() && !exam.graded()) {
+    <section class="flex flex-col items-center gap-3 rounded-2xl border-2 border-primary bg-primary/5 p-6 text-center">
+        <ai-icon icon="pause-circle" size="xl" />
+        <h2 class="font-title text-lg font-bold text-primary">Simulado pausado</h2>
+        <p class="text-muted-foreground">O tempo está parado em {{ clock() }}. As questões ficam escondidas até você continuar.</p>
+        <ai-button size="lg" icon="play" (click)="exam.togglePause()">Continuar simulado</ai-button>
+    </section>
+    } @else {
+    <app-quiz [set]="data.quiz" [showControls]="false" />
+    } @if (!exam.graded()) {
+    <ai-button size="lg" icon="flag" [full]="true" (click)="finish()">Finalizar simulado</ai-button>
+    } } }
+</div>

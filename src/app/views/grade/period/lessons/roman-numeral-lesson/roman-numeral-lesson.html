@@ -1,0 +1,163 @@
+<app-page-section title="1. Os 7 símbolos">
+    <div class="grid grid-cols-4 gap-2 sm:grid-cols-7">
+        @for (symbol of symbols; track symbol.roman) {
+        <div class="flex flex-col items-center rounded-xl border border-blue-500/30 bg-blue-500/5 py-2.5">
+            <strong class="font-serif text-3xl text-blue-600 dark:text-blue-400">{{ symbol.roman }}</strong>
+            <span class="text-sm font-bold text-muted-foreground">{{ symbol.value }}</span>
+        </div>
+        }
+    </div>
+    <p class="text-sm text-muted-foreground"><strong>Dica para decorar:</strong> V é a metade de X, L é a metade de C e D é a metade de M.</p>
+</app-page-section>
+
+<app-page-section title="2. As 4 regras">
+    <div class="flex flex-col divide-y divide-border text-primary">
+        <div class="flex flex-col gap-2 pb-3">
+            <p class="font-bold">1. Menor depois do maior: soma</p>
+            <p>VI = 5 + 1 = 6 · XII = 10 + 1 + 1 = 12 · LX = 50 + 10 = 60 · CL = 100 + 50 = 150</p>
+        </div>
+        <div class="flex flex-col gap-2 py-3">
+            <p class="font-bold">2. I, X, C e M repetem no máximo 3 vezes</p>
+            <p>
+                III = 3 · XXX = 30 · CCC = 300 · MMM = 3.000 · <span class="font-bold text-red-600 line-through">IIII</span>
+                <span class="font-bold text-red-600 line-through">XXXX</span>
+            </p>
+        </div>
+        <div class="flex flex-col gap-2 py-3">
+            <p class="font-bold">3. Menor antes do maior: subtrai (só 6 pares!)</p>
+            <div class="flex flex-wrap gap-2">
+                @for (pair of pairs; track pair.roman) {
+                <span class="flex flex-col items-center rounded-xl border border-orange-400/60 bg-orange-500/10 px-3 py-1.5">
+                    <strong class="font-serif text-lg text-orange-700 dark:text-orange-300">{{ pair.roman }}</strong>
+                    <span class="text-xs font-bold text-muted-foreground">{{ pair.value }}</span>
+                </span>
+                }
+            </div>
+            <p class="text-sm text-muted-foreground">
+                O <strong>I</strong> só vem antes de V e X. O <strong>X</strong> só vem antes de L e C. O <strong>C</strong> só vem antes de D e M.
+            </p>
+        </div>
+        <div class="flex flex-col gap-2 pt-3">
+            <p class="font-bold">4. V, L e D nunca repetem e nunca subtraem</p>
+            <p>
+                <span class="font-bold text-red-600 line-through">VV</span> use X · <span class="font-bold text-red-600 line-through">LL</span> use C ·
+                <span class="font-bold text-red-600 line-through">VX</span> use V
+            </p>
+        </div>
+    </div>
+</app-page-section>
+
+<app-page-section title="3. A tabela mágica">
+    <p class="text-sm text-muted-foreground">Todo número se monta pegando <strong>uma peça de cada linha</strong>. As peças em laranja usam subtração (4 e 9).</p>
+    <div class="flex flex-col divide-y divide-border">
+        @for (row of table; track row.label) {
+        <div class="grid gap-2 py-2.5 sm:grid-cols-[96px_1fr] sm:items-center">
+            <span class="text-sm font-bold text-primary">{{ row.label }}</span>
+            <div class="flex flex-wrap gap-1.5">
+                @for (item of row.chips; track item.roman) {
+                <span class="flex min-w-14 flex-col items-center rounded-lg border px-2 py-1" [class]="item.highlight ? 'border-orange-400/60 bg-orange-500/10' : 'border-border'">
+                    <strong class="font-serif" [class]="item.highlight ? 'text-orange-700 dark:text-orange-300' : 'text-primary'">{{ item.roman }}</strong>
+                    <span class="text-[11px] font-bold text-muted-foreground">{{ item.value }}</span>
+                </span>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</app-page-section>
+
+<app-page-section title="4. Passo a passo">
+    <div class="grid gap-3 md:grid-cols-2">
+        <div class="rounded-xl bg-muted/60 p-4 text-primary">
+            <p class="font-bold">De número para romano</p>
+            <p>47 = 40 + 7 → <strong>XL</strong> + <strong>VII</strong> = <strong class="font-serif">XLVII</strong></p>
+            <p>1.994 = 1.000 + 900 + 90 + 4 → M + CM + XC + IV = <strong class="font-serif">MCMXCIV</strong></p>
+        </div>
+        <div class="rounded-xl bg-muted/60 p-4 text-primary">
+            <p class="font-bold">De romano para número</p>
+            <p><strong class="font-serif">CDXLIV</strong> → CD | XL | IV → 400 + 40 + 4 = <strong>444</strong></p>
+            <p><strong class="font-serif">MMXXVI</strong> → MM | XX | VI → 2.000 + 20 + 6 = <strong>2.026</strong></p>
+        </div>
+    </div>
+</app-page-section>
+
+<app-page-section title="5. Conversor para treinar">
+    <p class="text-sm text-muted-foreground">Tente primeiro de cabeça e depois confira aqui.</p>
+    <div class="grid gap-4 md:grid-cols-2">
+        <div class="flex flex-col gap-2">
+            <label for="roman-number" class="text-sm font-bold text-primary">Número → romano</label>
+            <input
+                id="roman-number"
+                inputmode="numeric"
+                autocomplete="off"
+                class="rounded-xl border border-border bg-background px-3 py-2 text-xl font-bold text-primary"
+                [value]="numberInput()"
+                (input)="setNumber($event)"
+            />
+            @let numberData = numberResult();
+            <div class="min-h-20 rounded-xl bg-muted/60 p-3" aria-live="polite">
+                @if (numberData.error) {
+                <p class="font-bold text-red-600">{{ numberData.error }}</p>
+                } @else {
+                <p class="font-serif text-2xl font-bold text-primary">{{ numberData.roman }}</p>
+                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                    @for (part of numberData.parts; track part.roman; let last = $last) {
+                    <span
+                        class="flex flex-col items-center rounded-lg border px-2 py-1"
+                        [class]="part.highlight ? 'border-orange-400/60 bg-orange-500/10' : 'border-border bg-background'"
+                    >
+                        <strong class="font-serif text-primary">{{ part.roman }}</strong>
+                        <span class="text-[11px] font-bold text-muted-foreground">{{ part.value }}</span>
+                    </span>
+                    @if (!last) {
+                    <strong class="text-muted-foreground">+</strong>
+                    } }
+                </div>
+                <p class="mt-1 text-xs text-muted-foreground">{{ numberData.sum }}</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label for="roman-text" class="text-sm font-bold text-primary">Romano → número</label>
+            <input
+                id="roman-text"
+                autocomplete="off"
+                autocapitalize="characters"
+                class="rounded-xl border border-border bg-background px-3 py-2 text-xl font-bold uppercase text-primary"
+                [value]="romanInput()"
+                (input)="setRoman($event)"
+            />
+            @let romanData = romanResult();
+            <div class="min-h-20 rounded-xl bg-muted/60 p-3" aria-live="polite">
+                @if (romanData.error) {
+                <p class="font-bold text-red-600">{{ romanData.error }}</p>
+                @if (romanData.hint) {
+                <p class="text-primary">{{ romanData.hint }}</p>
+                } } @else {
+                <p class="font-title text-2xl font-bold text-primary">{{ romanData.value }}</p>
+                <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400">Escrita correta</p>
+                }
+            </div>
+        </div>
+    </div>
+</app-page-section>
+
+<app-page-section title="6. Cuidado com estes erros">
+    <ul class="flex flex-col divide-y divide-border text-primary">
+        @for (item of mistakes; track item.wrong) {
+        <li class="grid grid-cols-[1fr_1fr] gap-2 py-2 sm:grid-cols-[120px_120px_1fr]">
+            <span class="font-serif font-bold text-red-600 line-through">{{ item.wrong }}</span>
+            <span class="font-serif font-bold text-emerald-700 dark:text-emerald-400">{{ item.right }}</span>
+            <span class="col-span-2 text-sm text-muted-foreground sm:col-span-1">{{ item.why }}</span>
+        </li>
+        }
+    </ul>
+</app-page-section>
+
+<section class="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 sm:p-5">
+    <h2 class="font-title text-lg font-bold text-primary">7. Onde eles aparecem</h2>
+    <p class="mt-1 text-primary">
+        Nos <strong>séculos</strong> (estamos no século XXI), nos nomes de <strong>reis e papas</strong> (Dom Pedro II), nos <strong>relógios</strong> e em
+        <strong>capítulos</strong> de livros. Na prova, é comum aparecer em questões de História sobre séculos.
+    </p>
+</section>

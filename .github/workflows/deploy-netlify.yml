@@ -1,0 +1,50 @@
+name: 🚀 Deploy Netlify
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch: {}
+
+concurrency:
+    group: deploy-netlify
+    cancel-in-progress: true
+
+jobs:
+    deploy:
+        name: 🌐 Build e publicar no Netlify
+        runs-on: ubuntu-latest
+        env:
+            NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+            NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+        steps:
+            - name: 🔄 Checkout code
+              uses: actions/checkout@v4
+
+            - name: ⚙️ Setup node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 24.x
+
+            - name: ⚒️ Install dependencies
+              run: npm install
+
+            - name: 🧹 Linting
+              run: npm run lint:check
+
+            - name: 📦 Build project
+              run: npm run build
+
+            - name: 🔐 Check Netlify secrets
+              id: secrets
+              run: |
+                  if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+                      echo "⚠️ Configure NETLIFY_AUTH_TOKEN e NETLIFY_SITE_ID em Settings > Secrets and variables > Actions para publicar."
+                      echo "ready=false" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "ready=true" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: 🚀 Deploy to Netlify
+              if: steps.secrets.outputs.ready == 'true'
+              run: npx --yes netlify-cli@17 deploy --dir=dist/doc-estudo/browser --prod --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN" --message "${{ github.event.head_commit.message || 'Deploy manual' }}"

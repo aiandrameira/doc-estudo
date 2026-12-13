@@ -1,0 +1,28 @@
+<header class="flex items-center gap-3 border-b border-border px-4 py-3">
+    <ai-button variant="ghost" size="sm" icon="menu-fold" class="md:hidden" aria-label="Abrir menu" (click)="sidenav.toggleMobile()" />
+
+    <ai-breadcrumb-content class="min-w-0 flex-1">
+        <ai-breadcrumb-list>
+            @for (crumb of breadcrumbService.breadcrumbs(); track crumb.path; let last = $last) {
+            <ai-breadcrumb-item>
+                @if (last) {
+                <ai-breadcrumb-page>{{ crumb.label }}</ai-breadcrumb-page>
+                } @else {
+                <ai-breadcrumb-link [link]="crumb.path || '/'">{{ crumb.label }}</ai-breadcrumb-link>
+                }
+            </ai-breadcrumb-item>
+
+            @if (!last) {
+            <ai-breadcrumb-separator />
+            } }
+        </ai-breadcrumb-list>
+    </ai-breadcrumb-content>
+
+    <ai-button
+        variant="ghost"
+        size="sm"
+        [icon]="theme.isDark() ? 'sun' : 'moon-clear'"
+        [attr.aria-label]="theme.isDark() ? 'Usar tema claro' : 'Usar tema escuro'"
+        (click)="theme.toggle()"
+    />
+</header>

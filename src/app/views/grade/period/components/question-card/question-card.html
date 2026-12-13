@@ -1,0 +1,42 @@
+@if (question().passage; as passage) {
+<blockquote class="rounded-xl border-l-4 bg-muted/60 p-4 sm:p-5" [class]="tone().border">
+    <span class="mb-1 block text-xs font-bold text-muted-foreground">Leia o texto para responder às {{ passage.range }}</span>
+    <p class="text-base leading-relaxed text-primary">{{ passage.text }}</p>
+</blockquote>
+}
+
+<article class="rounded-2xl border border-border bg-background p-4 sm:p-5" [attr.id]="group() + '-' + question().id">
+    <div class="flex items-start gap-3">
+        <span class="flex h-9 min-w-9 shrink-0 items-center justify-center rounded-lg px-2 text-sm font-bold" [class]="tone().soft + ' ' + tone().text">{{ number() }}</span>
+        <p class="pt-1 font-title text-base font-semibold text-primary sm:text-lg">{{ question().prompt }}</p>
+    </div>
+
+    <div class="mt-4 flex flex-col gap-2" role="radiogroup" [attr.aria-label]="'Questão ' + number()">
+        @for (option of question().options; track $index; let index = $index) {
+        <label [class]="optionClass(letters[index])">
+            <input
+                type="radio"
+                class="sr-only"
+                [name]="group() + '-' + question().id"
+                [value]="letters[index]"
+                [checked]="answer() === letters[index]"
+                [disabled]="locked()"
+                (change)="pick(letters[index])"
+            />
+            <span [class]="letterClass(letters[index])">{{ letters[index] }}</span>
+            <span>{{ option }}</span>
+        </label>
+        }
+    </div>
+
+    @if (locked()) {
+    <div class="mt-4 rounded-xl p-4 text-sm sm:text-base" [class]="isCorrect() ? 'bg-emerald-500/10' : 'bg-amber-500/10'">
+        <p class="flex items-center gap-2 font-bold text-primary">
+            <ai-icon [icon]="isCorrect() ? 'checkbox-circle' : 'lightbulb'" size="sm" [class]="isCorrect() ? 'text-emerald-600' : 'text-amber-600'" />
+            @if (isCorrect()) { Você acertou! } @else if (answer()) { Gabarito: {{ question().answer }}) {{ correctOption() }} } @else { Sem resposta. Gabarito: {{
+            question().answer }}) {{ correctOption() }} }
+        </p>
+        <p class="mt-1 text-primary">{{ question().explanation }}</p>
+    </div>
+    }
+</article>

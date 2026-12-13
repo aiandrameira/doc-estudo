@@ -1,0 +1,190 @@
+<app-page-section title="1. O ponto de partida">
+    <p class="text-primary">No nosso calendário, o <strong>nascimento de Cristo</strong> divide o tempo em duas partes:</p>
+    <div class="flex flex-wrap gap-2">
+        <span class="rounded-xl border border-violet-500/40 bg-violet-500/10 px-3 py-2 text-primary"
+            ><strong class="text-violet-700 dark:text-violet-300">a.C.</strong> antes de Cristo</span
+        >
+        <span class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-primary"
+            ><strong class="text-emerald-700 dark:text-emerald-300">d.C.</strong> depois de Cristo</span
+        >
+    </div>
+    <p class="text-primary">
+        Nos anos d.C. quase nunca escrevemos a sigla: <strong>2026</strong> é o mesmo que 2026 d.C. E atenção: <strong>não existe ano zero</strong>. Depois de 1 a.C. vem direto 1
+        d.C.
+    </p>
+</app-page-section>
+
+<app-page-section title="2. A régua do tempo">
+    <p class="text-primary">O tempo anda sempre para a direita. Do lado a.C. os números <strong>diminuem</strong>; do lado d.C., <strong>aumentam</strong>.</p>
+    <div class="flex justify-between text-xs font-bold text-muted-foreground"><span>← mais antigo</span><span>mais recente →</span></div>
+    <div class="flex gap-1 overflow-x-auto">
+        @for (tick of ruler; track $index; let index = $index) { @if (index === 3) {
+        <span class="flex min-w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-primary px-2 text-center text-xs font-bold text-primary-foreground"
+            >Cristo<br />sem ano 0</span
+        >
+        }
+        <span
+            class="flex min-w-11 flex-1 flex-col items-center rounded-lg py-2 font-bold"
+            [class]="tick.era === 'a.C.' ? 'bg-violet-500/10 text-violet-700 dark:text-violet-300' : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'"
+        >
+            {{ tick.value }}<small class="text-[11px]">{{ tick.era }}</small>
+        </span>
+        }
+    </div>
+    <p class="text-sm text-muted-foreground">
+        É como um termômetro: 300 graus abaixo de zero é mais frio que 100 abaixo de zero. Do mesmo jeito, 300 a.C. é mais antigo que 100 a.C.
+    </p>
+</app-page-section>
+
+<app-page-section title="3. Qual data é mais antiga?">
+    <ol class="flex flex-col gap-2 text-primary">
+        <li><strong>1. Duas datas a.C.:</strong> o <u>maior</u> número é o mais antigo. 800 a.C. é mais antigo que 300 a.C.</li>
+        <li><strong>2. Duas datas d.C.:</strong> o <u>menor</u> número é o mais antigo. 1500 é mais antigo que 2026.</li>
+        <li><strong>3. Uma a.C. e outra d.C.:</strong> a a.C. é sempre a mais antiga. 10 a.C. é mais antigo que 1 d.C.</li>
+    </ol>
+</app-page-section>
+
+<section class="flex flex-col gap-3 rounded-2xl border-2 border-violet-600 bg-background p-4 sm:p-5">
+    <h2 class="font-title text-lg font-bold text-primary">4. Quanto tempo passou? A regra de ouro</h2>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-primary">
+            <thead class="text-xs uppercase text-muted-foreground">
+                <tr>
+                    <th class="py-2 pr-3">As datas são</th>
+                    <th class="py-2 pr-3">Faça</th>
+                    <th class="py-2">Exemplo</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+                <tr>
+                    <td class="py-2 pr-3 font-bold">as duas a.C.</td>
+                    <td class="pr-3 font-bold">subtração</td>
+                    <td>500 a.C. → 200 a.C.: 500 − 200 = <strong>300 anos</strong></td>
+                </tr>
+                <tr>
+                    <td class="py-2 pr-3 font-bold">as duas d.C.</td>
+                    <td class="pr-3 font-bold">subtração</td>
+                    <td>1500 → 2026: 2026 − 1500 = <strong>526 anos</strong></td>
+                </tr>
+                <tr>
+                    <td class="py-2 pr-3 font-bold">uma a.C. e outra d.C.</td>
+                    <td class="pr-3 font-bold">soma</td>
+                    <td>100 a.C. → 200 d.C.: 100 + 200 = <strong>300 anos</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <ol class="flex flex-col gap-1.5 rounded-xl bg-muted/60 p-4 text-primary">
+        <li>1. De 100 a.C. até o nascimento de Cristo: cerca de <strong>100 anos</strong></li>
+        <li>2. Do nascimento de Cristo até 200 d.C.: mais <strong>200 anos</strong></li>
+        <li>3. Total: 100 + 200 = <strong>300 anos</strong></li>
+    </ol>
+    <p class="text-sm text-muted-foreground">Curiosidade: como não existe ano zero, a conta exata dá um ano a menos (299). Na escola, normalmente se usa a soma.</p>
+</section>
+
+<app-page-section title="5. Séculos antes de Cristo">
+    <p class="text-primary">
+        A regra é a mesma dos anos d.C.: <strong>pegue as centenas e some 1</strong> (se o ano terminar em 00, use só as centenas). Depois acrescente <strong>a.C.</strong>
+    </p>
+    <div class="flex flex-wrap gap-2">
+        @for (item of centuries; track item.date) {
+        <span class="flex flex-col items-center rounded-xl border border-border px-3 py-2">
+            <strong class="text-primary">{{ item.date }}</strong>
+            <span class="text-xs font-bold text-muted-foreground">{{ item.century }}</span>
+        </span>
+        }
+    </div>
+    <p class="text-primary">
+        <strong>Atenção:</strong> como o tempo anda ao contrário, o século V a.C. <strong>começa em 500 a.C. e termina em 401 a.C.</strong> O século I a.C. vai de 100 a.C. a 1 a.C.
+    </p>
+</app-page-section>
+
+<app-page-section title="6. Linha do tempo das datas que caem na prova">
+    <ol class="ml-2 flex flex-col border-l-4 border-violet-500/40 pl-5">
+        @for (event of beforeChrist; track event.year) {
+        <li
+            class="relative pb-3 text-primary before:absolute before:top-1.5 before:-left-[30px] before:h-3.5 before:w-3.5 before:rounded-full before:border-2 before:border-background before:bg-violet-600"
+        >
+            <strong class="inline-block min-w-28">{{ formatYear(event, "a.C.") }}</strong> {{ event.label }}
+        </li>
+        }
+        <li class="-ml-9 mb-3 w-fit rounded-lg bg-primary px-3 py-1.5 text-sm font-bold text-primary-foreground">Nascimento de Cristo · do ano 1 a.C. para o 1 d.C.</li>
+        @for (event of afterChrist; track event.year) {
+        <li
+            class="relative pb-3 text-primary before:absolute before:top-1.5 before:-left-[30px] before:h-3.5 before:w-3.5 before:rounded-full before:border-2 before:border-background before:bg-emerald-600"
+        >
+            <strong class="inline-block min-w-28">{{ formatYear(event, "d.C.") }}</strong> {{ event.label }}
+        </li>
+        }
+    </ol>
+    <p class="text-xs text-muted-foreground">c. = cerca de, quando a data é aproximada.</p>
+</app-page-section>
+
+<app-page-section title="7. Calculadora do tempo">
+    <p class="text-sm text-muted-foreground">
+        Faça a conta primeiro e depois confira: a calculadora mostra a data mais antiga, se é para somar ou subtrair e o século de cada uma.
+    </p>
+    <div class="grid gap-4 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm font-bold text-primary">
+            Primeira data
+            <span class="flex gap-2">
+                <input
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    class="min-w-0 flex-1 rounded-xl border border-border bg-background px-3 py-2 text-xl font-bold"
+                    [value]="firstYear()"
+                    (input)="setYear('first', $event)"
+                />
+                <select class="rounded-xl border border-border bg-background px-3 py-2 text-lg font-bold" aria-label="Era da primeira data" (change)="setEra('first', $event)">
+                    @for (era of eras; track era) {
+                    <option [value]="era" [selected]="era === firstEra()">{{ era }}</option>
+                    }
+                </select>
+            </span>
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-bold text-primary">
+            Segunda data
+            <span class="flex gap-2">
+                <input
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    class="min-w-0 flex-1 rounded-xl border border-border bg-background px-3 py-2 text-xl font-bold"
+                    [value]="secondYear()"
+                    (input)="setYear('second', $event)"
+                />
+                <select class="rounded-xl border border-border bg-background px-3 py-2 text-lg font-bold" aria-label="Era da segunda data" (change)="setEra('second', $event)">
+                    @for (era of eras; track era) {
+                    <option [value]="era" [selected]="era === secondEra()">{{ era }}</option>
+                    }
+                </select>
+            </span>
+        </label>
+    </div>
+    <div class="rounded-xl bg-violet-500/5 p-4 text-primary" aria-live="polite">
+        @if (result(); as data) { @if (data.same) {
+        <p class="font-bold">As duas datas são iguais.</p>
+        } @else {
+        <p>Mais antiga: <strong>{{ data.older }}</strong> · mais recente: <strong>{{ data.newer }}</strong></p>
+        <p>{{ data.rule }} = <strong>{{ data.years }} anos</strong>.</p>
+        @if (data.exact) {
+        <p class="text-sm text-muted-foreground">{{ data.exact }}</p>
+        }
+        <p class="text-sm text-muted-foreground">{{ data.centuries }}</p>
+        } } @else {
+        <p class="text-muted-foreground">Digite dois anos de 1 a 9999 e escolha a.C. ou d.C.</p>
+        }
+    </div>
+</app-page-section>
+
+<app-page-section title="8. Cuidado com estes erros">
+    <ul class="flex flex-col divide-y divide-border">
+        @for (item of mistakes; track item.wrong) {
+        <li class="grid gap-1 py-2 sm:grid-cols-2">
+            <span class="font-bold text-red-600">{{ item.wrong }}</span>
+            <span class="font-bold text-emerald-700 dark:text-emerald-400">{{ item.right }}</span>
+        </li>
+        }
+    </ul>
+</app-page-section>

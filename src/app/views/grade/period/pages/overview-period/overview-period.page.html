@@ -1,0 +1,101 @@
+<div class="main">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <ai-heading icon="dashboard" [title]="period().title" [description]="period().description" />
+        @if (countdown()) {
+        <span class="flex w-fit shrink-0 items-center gap-2 rounded-full bg-primary px-3.5 py-1.5 text-sm font-bold text-primary-foreground">
+            <ai-icon icon="calendar-event" size="sm" class="text-primary-foreground" />
+            {{ countdown() }} · {{ examDate() }}
+        </span>
+        }
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <ai-stat-card title="Cronograma" [value]="facade.schedulePercent() + '%'" icon="calendar-check" variant="emerald" />
+        <ai-stat-card title="Atividades feitas" [value]="facade.doneCount() + ' de ' + facade.activities().length" icon="checkbox-circle" variant="sky" />
+        <ai-stat-card title="Questionários corrigidos" [value]="quizzesDone() + ' de ' + subjects().length" icon="file-list" variant="violet" />
+        <ai-stat-card title="Erros para revisar" [value]="facade.wrongAnswers().length" icon="error-warning" variant="amber" />
+    </div>
+
+    <section class="flex flex-col gap-3 rounded-2xl border border-dashed border-primary/30 bg-primary/5 p-4 sm:p-5">
+        @if (facade.nextActivity(); as next) {
+        <span class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Próxima atividade · {{ next.day.title }}</span>
+        <p class="font-title text-base font-bold text-primary">
+            @if (next.time) {
+            <span class="text-muted-foreground">{{ next.time }} ·</span>
+            } {{ next.text }}
+        </p>
+        <div class="flex flex-wrap gap-2">
+            <ai-button icon="check" (click)="markNext()">Marcar como feita</ai-button>
+            <a ai-button variant="outline" icon="calendar-check" [routerLink]="base + '/schedule'">Ver cronograma</a>
+        </div>
+        } @else {
+        <p class="font-title text-base font-bold text-primary">Cronograma completo! Agora é descansar e dormir cedo.</p>
+        }
+    </section>
+
+    <div class="flex flex-col gap-3">
+        <h2 class="font-title text-lg font-bold text-primary">Matérias</h2>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            @for (subject of subjects(); track subject.item.subject) {
+            <app-subject-card [subject]="subject.item.subject" [status]="subject.status" [description]="subject.item.summary" [link]="base + '/subject/' + subject.item.subject" />
+            }
+        </div>
+    </div>
+
+    @if (lessons().length) {
+    <div class="flex flex-col gap-3">
+        <h2 class="font-title text-lg font-bold text-primary">Aulas de reforço</h2>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            @for (lesson of lessons(); track lesson.lesson.id) {
+            <app-subject-card
+                [subject]="lesson.lesson.subject"
+                [title]="lesson.lesson.title"
+                [description]="lesson.lesson.description"
+                [icon]="lesson.icon"
+                [status]="lesson.status"
+                [link]="base + '/lesson/' + lesson.lesson.id"
+            />
+            }
+        </div>
+    </div>
+    }
+
+    <div class="grid gap-3 md:grid-cols-2">
+        @if (period().exam; as exam) {
+        <a [routerLink]="base + '/exam'" class="flex flex-col gap-2 rounded-2xl bg-primary p-5 text-primary-foreground transition hover:opacity-95">
+            <span class="flex items-center gap-2 font-title text-lg font-bold">
+                <ai-icon icon="timer" class="text-primary-foreground" />
+                {{ exam.title }}
+            </span>
+            <span class="text-sm opacity-90">{{ exam.quiz.questions.length }} questões · {{ exam.durationMinutes / 60 }}h · dá para pausar</span>
+            @if (examStatus(); as status) {
+            <span class="text-sm font-bold">
+                @if (status.graded) { Resultado: {{ status.correct }}/{{ status.total }} } @else if (status.answered) { {{ status.answered }} de {{ status.total }} respondidas }
+                @else { Meta: {{ exam.goal }} acertos }
+            </span>
+            }
+        </a>
+        } @if (period().practices.length) {
+        <a [routerLink]="base + '/practice'" class="flex flex-col gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 transition hover:border-amber-500">
+            <span class="flex items-center gap-2 font-title text-lg font-bold text-primary">
+                <ai-icon icon="sparkling" class="text-amber-600" />
+                Treino extra
+            </span>
+            <span class="text-sm text-muted-foreground">{{ period().practices.length }} rodadas com gabarito explicado em cada questão.</span>
+            @if (newRound(); as round) {
+            <span class="w-fit rounded-full bg-amber-500 px-2.5 py-1 text-xs font-bold text-white">Nova: {{ round.title }}</span>
+            }
+        </a>
+        }
+    </div>
+
+    @if (period().tip) {
+    <section class="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 sm:p-5">
+        <h2 class="flex items-center gap-2 font-title text-base font-bold text-primary">
+            <ai-icon icon="lightbulb" size="sm" class="text-amber-600" />
+            Como estudar
+        </h2>
+        <p class="mt-1 text-primary">{{ period().tip }}</p>
+    </section>
+    }
+</div>

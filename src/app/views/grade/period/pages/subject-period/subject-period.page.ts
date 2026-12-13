@@ -1,0 +1,43 @@
+import { AiButton } from "@aiandralves/ai-ui";
+import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
+import { subjectMeta } from "@core/pipes";
+import { AiHeading } from "@core/ui";
+import { TpSubject } from "@domain/enums";
+import { PeriodFacade } from "@infra/facades";
+
+import { PageSection, Quiz, TopicList } from "../../components";
+
+@Component({
+    selector: "app-subject-period",
+    imports: [AiButton, AiHeading, PageSection, Quiz, TopicList],
+    template: `
+        @if (content(); as content) {
+            <div class="main">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <ai-heading [icon]="meta().icon" [iconClass]="meta().tone.text" [title]="meta().label" [description]="content.summary" />
+                    <ai-button icon="arrow-down" variant="outline" class="self-start sm:self-auto" (click)="scrollToQuiz()">Ir para as questões</ai-button>
+                </div>
+
+                <app-page-section title="O que estudar">
+                    <app-topic-list [topics]="content.topics" />
+                </app-page-section>
+
+                <h2 id="quiz" class="scroll-mt-4 font-title text-xl font-bold text-primary">{{ content.quiz.title }} · {{ content.quiz.questions.length }} questões</h2>
+                <app-quiz [set]="content.quiz" />
+            </div>
+        }
+    `,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SubjectPeriodPage {
+    #facade = inject(PeriodFacade);
+
+    readonly subjectId = input.required<TpSubject>();
+
+    protected readonly content = computed(() => this.#facade.period().subjects.find(item => item.subject === this.subjectId()) ?? null);
+    protected readonly meta = computed(() => subjectMeta(this.subjectId()));
+
+    protected scrollToQuiz(): void {
+        document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" });
+    }
+}

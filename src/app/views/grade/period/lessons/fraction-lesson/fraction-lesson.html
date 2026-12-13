@@ -1,0 +1,224 @@
+<app-page-section title="1. O que é uma fração">
+    <div class="flex flex-wrap items-center gap-4">
+        <span class="flex flex-col items-center font-title text-4xl font-bold leading-none text-blue-600">
+            <span class="border-b-4 border-current px-1">3</span>
+            <span class="px-1">4</span>
+        </span>
+        <p class="text-primary">
+            <strong>3</strong> é o <strong>numerador</strong>: quantas partes pegamos.<br />
+            <strong>4</strong> é o <strong>denominador</strong>: em quantas partes <strong>iguais</strong> o inteiro foi dividido.
+        </p>
+    </div>
+    <ai-fraction-bar [numerator]="3" [denominator]="4" />
+    <p class="text-sm text-muted-foreground">Uma barra dividida em 4 partes iguais, com 3 pintadas: três quartos.</p>
+</app-page-section>
+
+<app-page-section title="2. Como se lê">
+    <div class="flex flex-wrap gap-2">
+        @for (item of readings; track item.fraction) {
+        <span class="flex min-w-20 flex-col items-center rounded-xl border border-border px-3 py-2">
+            <strong class="font-title text-primary">{{ item.fraction }}</strong>
+            <span class="text-xs text-muted-foreground">{{ item.label }}</span>
+        </span>
+        }
+    </div>
+    <p class="text-primary">
+        Acima de 10, use <strong>avos</strong>: 5/12 = <strong>cinco doze avos</strong>. Mais de uma parte vai para o plural: 2/3 = dois <strong>terços</strong>.
+    </p>
+</app-page-section>
+
+<app-page-section title="3. Frações equivalentes">
+    <p class="text-primary">São frações diferentes que valem <strong>a mesma quantidade</strong>. As três barras têm o mesmo tamanho pintado:</p>
+    <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-3"><strong class="w-10 text-primary">1/2</strong><ai-fraction-bar class="flex-1" [numerator]="1" [denominator]="2" size="sm" /></div>
+        <div class="flex items-center gap-3"><strong class="w-10 text-primary">2/4</strong><ai-fraction-bar class="flex-1" [numerator]="2" [denominator]="4" size="sm" /></div>
+        <div class="flex items-center gap-3"><strong class="w-10 text-primary">4/8</strong><ai-fraction-bar class="flex-1" [numerator]="4" [denominator]="8" size="sm" /></div>
+    </div>
+    <p class="text-primary"><strong>Regra:</strong> multiplique (ou divida) o de cima e o de baixo <strong>pelo mesmo número</strong>: 1/2 → ×2 → 2/4 → ×2 → 4/8.</p>
+</app-page-section>
+
+<app-page-section title="4. Simplificar">
+    <ol class="flex flex-col gap-2 rounded-xl bg-muted/60 p-4 text-primary">
+        <li>1. 12/18 → divide os dois por 2 → <strong>6/9</strong></li>
+        <li>2. 6/9 → divide os dois por 3 → <strong>2/3</strong></li>
+        <li>3. 2 e 3 não têm divisor em comum: <strong>2/3</strong> é a forma mais simples</li>
+    </ol>
+</app-page-section>
+
+<app-page-section title="5. Comparar: qual é maior?">
+    <div class="flex flex-col gap-4 text-primary">
+        <div>
+            <p class="font-bold">Mesmo denominador: olhe o de cima</p>
+            <div class="mt-2 flex items-center gap-3">
+                <strong class="w-10">3/5</strong><ai-fraction-bar class="flex-1" [numerator]="3" [denominator]="5" size="sm" /><strong>&gt;</strong>
+            </div>
+            <div class="mt-1 flex items-center gap-3"><strong class="w-10">2/5</strong><ai-fraction-bar class="flex-1" [numerator]="2" [denominator]="5" size="sm" /></div>
+        </div>
+        <div>
+            <p class="font-bold">Mesmo numerador: quanto menor o de baixo, maior o pedaço</p>
+            <div class="mt-2 flex items-center gap-3">
+                <strong class="w-10">1/2</strong><ai-fraction-bar class="flex-1" [numerator]="1" [denominator]="2" size="sm" /><strong>&gt;</strong>
+            </div>
+            <div class="mt-1 flex items-center gap-3"><strong class="w-10">1/4</strong><ai-fraction-bar class="flex-1" [numerator]="1" [denominator]="4" size="sm" /></div>
+            <p class="mt-1 text-sm text-muted-foreground">Dividir uma pizza para 2 pessoas dá pedaços maiores do que dividir para 4.</p>
+        </div>
+        <div>
+            <p class="font-bold">Tudo diferente: deixe com o mesmo denominador</p>
+            <p>2/3 ou 3/4? Em doze avos: 2/3 = 8/12 e 3/4 = 9/12. Então <strong>3/4 é maior</strong>.</p>
+        </div>
+    </div>
+</app-page-section>
+
+<app-page-section title="6. Somar e subtrair">
+    <div class="flex flex-col gap-3 text-primary">
+        <p><strong>Mesmo denominador:</strong> some só os de cima. 1/5 + 2/5 = <strong>3/5</strong>.</p>
+        <p><strong>Denominadores diferentes:</strong> iguale antes. 1/4 + 1/2 → transforme 1/2 em 2/4 → 1/4 + 2/4 = <strong>3/4</strong>.</p>
+        <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-3"><strong class="w-10">1/4</strong><ai-fraction-bar class="flex-1" [numerator]="1" [denominator]="4" size="sm" /></div>
+            <div class="flex items-center gap-3"><strong class="w-10">2/4</strong><ai-fraction-bar class="flex-1" [numerator]="2" [denominator]="4" size="sm" /></div>
+            <div class="flex items-center gap-3"><strong class="w-10">3/4</strong><ai-fraction-bar class="flex-1" [numerator]="3" [denominator]="4" size="sm" /></div>
+        </div>
+        <p class="rounded-xl bg-red-500/10 p-3"><strong>Nunca some os denominadores:</strong> 1/2 + 1/4 = 2/6 está errado. O certo é 2/4 + 1/4 = 3/4.</p>
+    </div>
+</app-page-section>
+
+<app-page-section title="7. Fração de um valor">
+    <p class="text-primary"><strong>Regra:</strong> divida pelo de baixo e multiplique pelo de cima. 3/4 de 20 → 20 ÷ 4 = <strong>5</strong> → 5 × 3 = <strong>15</strong>.</p>
+    <div class="flex h-14 max-w-xl gap-1">
+        @for (part of twenty; track part) {
+        <span class="flex flex-1 flex-col items-center justify-center rounded-lg text-sm font-bold text-white" [class]="part < 4 ? 'bg-blue-600' : 'bg-slate-400'">
+            5<small class="font-semibold">{{ part < 4 ? "pego" : "sobra" }}</small>
+        </span>
+        }
+    </div>
+</app-page-section>
+
+<section id="paula" class="flex scroll-mt-4 flex-col gap-3 rounded-2xl border-2 border-blue-600 bg-background p-4 sm:p-5">
+    <span class="w-fit rounded-full bg-blue-500/10 px-2.5 py-1 text-xs font-bold text-blue-700 dark:text-blue-300">Questão 2 do Desafio</span>
+    <h2 class="font-title text-lg font-bold text-primary">8. Descobrir o total: o método da barra</h2>
+    <p class="text-primary"><strong>Problema:</strong> Paula gastou 1/4 do seu dinheiro num livro e 1/2 num tênis. Sobraram R$ 30,00. Quanto ela tinha?</p>
+    <ol class="flex flex-col gap-2 rounded-xl bg-muted/60 p-4 text-primary">
+        <li>1. <strong>Desenhe o dinheiro todo</strong> como uma barra em partes iguais. O maior denominador é 4, então use 4 partes.</li>
+        <li>2. <strong>Pinte o que ela gastou.</strong> Livro: 1/4 = 1 parte. Tênis: 1/2 = 2/4 = 2 partes.</li>
+        <li>3. <strong>Veja o que sobrou:</strong> 4 − 1 − 2 = 1 parte, que vale R$ 30,00.</li>
+        <li>4. <strong>Se 1 parte vale 30, as 4 partes valem</strong> 4 × 30 = <strong>R$ 120,00</strong>.</li>
+    </ol>
+    <div class="flex h-16 max-w-xl gap-1 text-center text-xs font-bold text-white">
+        <span class="flex flex-1 flex-col items-center justify-center rounded-lg bg-orange-600">Livro<small>1/4 · R$ 30</small></span>
+        <span class="flex flex-[2] flex-col items-center justify-center rounded-lg bg-violet-600">Tênis<small>2/4 = 1/2 · R$ 60</small></span>
+        <span class="flex flex-1 flex-col items-center justify-center rounded-lg bg-emerald-600">Sobra<small>1/4 · R$ 30</small></span>
+    </div>
+    <p class="text-sm text-muted-foreground">Total: 30 + 60 + 30 = R$ 120,00. Conferido!</p>
+    <p class="text-primary">
+        <strong>Mais um igual:</strong> João gastou 2/5 da mesada e sobraram R$ 60,00. Barra em 5 partes: gastou 2, sobraram 3 partes = R$ 60. Cada parte vale 60 ÷ 3 = 20. Total: 5
+        × 20 = <strong>R$ 100,00</strong>.
+    </p>
+    <div class="flex h-14 max-w-xl gap-1 text-xs font-bold text-white">
+        @for (part of allowance; track part) {
+        <span class="flex flex-1 flex-col items-center justify-center rounded-lg" [class]="part <= 2 ? 'bg-orange-600' : 'bg-emerald-600'">
+            R$ 20<small>{{ part <= 2 ? "gastou" : "sobrou" }}</small>
+        </span>
+        }
+    </div>
+    <p class="text-sm text-muted-foreground">
+        <strong>Resumo do método:</strong> 1) desenhe a barra; 2) pinte o que foi usado; 3) descubra quantas partes sobraram; 4) ache quanto vale uma parte; 5) multiplique pelo
+        total de partes.
+    </p>
+</section>
+
+<app-page-section title="9. Fração, decimal e porcentagem">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-primary">
+            <thead class="text-xs uppercase text-muted-foreground">
+                <tr>
+                    <th class="py-2 pr-3">Fração</th>
+                    <th class="py-2 pr-3">Decimal</th>
+                    <th class="py-2 pr-3">Porcentagem</th>
+                    <th class="py-2">Dica</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+                <tr>
+                    <td class="py-2 pr-3 font-bold">1/2</td>
+                    <td class="pr-3">0,5</td>
+                    <td class="pr-3">50%</td>
+                    <td>metade</td>
+                </tr>
+                <tr>
+                    <td class="py-2 pr-3 font-bold">1/4</td>
+                    <td class="pr-3">0,25</td>
+                    <td class="pr-3">25%</td>
+                    <td>25 centavos de 1 real</td>
+                </tr>
+                <tr>
+                    <td class="py-2 pr-3 font-bold">3/4</td>
+                    <td class="pr-3">0,75</td>
+                    <td class="pr-3">75%</td>
+                    <td>três quartos</td>
+                </tr>
+                <tr>
+                    <td class="py-2 pr-3 font-bold">1/5</td>
+                    <td class="pr-3">0,2</td>
+                    <td class="pr-3">20%</td>
+                    <td>1 de cada 5</td>
+                </tr>
+                <tr>
+                    <td class="py-2 pr-3 font-bold">1/10</td>
+                    <td class="pr-3">0,1</td>
+                    <td class="pr-3">10%</td>
+                    <td>divide por 10</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</app-page-section>
+
+<app-page-section title="10. Laboratório de frações">
+    <p class="text-sm text-muted-foreground">Escolha o numerador e o denominador e veja o desenho, a leitura, a forma simplificada, o decimal e a porcentagem.</p>
+    <div class="grid max-w-sm grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1 text-sm font-bold text-primary">
+            Numerador (em cima)
+            <input
+                type="number"
+                inputmode="numeric"
+                min="0"
+                [max]="max"
+                [value]="numerator()"
+                class="rounded-xl border border-border bg-background px-3 py-2 text-xl font-bold"
+                (input)="setNumerator($event)"
+            />
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-bold text-primary">
+            Denominador (embaixo)
+            <input
+                type="number"
+                inputmode="numeric"
+                min="1"
+                [max]="max"
+                [value]="denominator()"
+                class="rounded-xl border border-border bg-background px-3 py-2 text-xl font-bold"
+                (input)="setDenominator($event)"
+            />
+        </label>
+    </div>
+    @let result = lab();
+    <div class="flex flex-col gap-3 rounded-xl bg-muted/60 p-4" aria-live="polite">
+        @if (result.error) {
+        <p class="font-bold text-red-600">{{ result.error }}</p>
+        } @else {
+        <p class="text-primary"><strong class="font-title text-2xl">{{ result.numerator }}/{{ result.denominator }}</strong> · Lê-se: <strong>{{ result.reading }}</strong></p>
+        <ai-fraction-bar [numerator]="result.numerator" [denominator]="result.denominator" />
+        <div class="grid gap-2 sm:grid-cols-3">
+            <div class="rounded-lg border border-border bg-background p-2.5">
+                <span class="block text-xs text-muted-foreground">Forma simplificada</span><strong class="text-primary">{{ result.simplified }}</strong>
+            </div>
+            <div class="rounded-lg border border-border bg-background p-2.5">
+                <span class="block text-xs text-muted-foreground">Número decimal</span><strong class="text-primary">{{ result.decimal }}</strong>
+            </div>
+            <div class="rounded-lg border border-border bg-background p-2.5">
+                <span class="block text-xs text-muted-foreground">Porcentagem</span><strong class="text-primary">{{ result.percent }}</strong>
+            </div>
+        </div>
+        }
+    </div>
+</app-page-section>
