@@ -13,6 +13,9 @@ import {
     PRACTICE_ROUND_7,
     PRACTICE_ROUND_8,
     PRACTICE_ROUND_9,
+    PRACTICE_ROUND_10,
+    PRACTICE_ROUND_11,
+    PRACTICE_ROUND_12,
 } from "./practice";
 import { DECEMBER_EXAM_SCHEDULE } from "./schedule.data";
 import { DECEMBER_EXAM_SUBJECTS } from "./subject.data";
@@ -59,5 +62,18 @@ export const DECEMBER_EXAM: PeriodDto = {
         },
     ],
     exam: DECEMBER_EXAM_FINAL,
-    practices: [PRACTICE_ROUND_9, PRACTICE_ROUND_8, PRACTICE_ROUND_7, PRACTICE_ROUND_6, PRACTICE_ROUND_5, PRACTICE_ROUND_4, PRACTICE_ROUND_3, PRACTICE_ROUND_2, PRACTICE_ROUND_1],
+    practices: [
+        PRACTICE_ROUND_12,
+        PRACTICE_ROUND_11,
+        PRACTICE_ROUND_10,
+        PRACTICE_ROUND_9,
+        PRACTICE_ROUND_8,
+        PRACTICE_ROUND_7,
+        PRACTICE_ROUND_6,
+        PRACTICE_ROUND_5,
+        PRACTICE_ROUND_4,
+        PRACTICE_ROUND_3,
+        PRACTICE_ROUND_2,
+        PRACTICE_ROUND_1,
+    ],
 };

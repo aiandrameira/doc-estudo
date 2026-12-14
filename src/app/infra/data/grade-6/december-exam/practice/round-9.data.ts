@@ -6,7 +6,7 @@ import { makeRound, q } from "../../../helpers";
 export const PRACTICE_ROUND_9 = makeRound({
     id: "round-9",
     title: "Rodada 9 · Véspera",
-    isNew: true,
+    isNew: false,
     sets: {
         [TpSubject.Science]: [
             q(
