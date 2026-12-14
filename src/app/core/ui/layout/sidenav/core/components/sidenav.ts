@@ -38,10 +38,16 @@ export class Sidenav {
 
     protected readonly content = viewChild.required<ElementRef<HTMLElement>>("content");
 
+    #lastPath = "";
+
     constructor() {
         const subscription = inject(Router)
             .events.pipe(filter(event => event instanceof NavigationEnd))
-            .subscribe(() => {
+            .subscribe(event => {
+                // Só volta ao topo quando a página muda; trocar query params (ex.: tabs) mantém a rolagem.
+                const path = event.urlAfterRedirects.split(/[?#]/)[0];
+                if (path === this.#lastPath) return;
+                this.#lastPath = path;
                 this.content().nativeElement.scrollTo({ top: 0 });
                 this.showScrollTop.set(false);
             });
