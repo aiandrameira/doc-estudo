@@ -19,7 +19,7 @@ import { SubjectCard } from "../../components";
 
             <div role="tablist" aria-label="Rodadas" class="flex flex-wrap gap-2 border-b border-border pb-3">
                 @for (item of rounds(); track item.round.id) {
-                    @let active = item.round.id === current()?.round.id;
+                    @let active = item.round.id === current()?.round?.id;
                     <button
                         #tab
                         type="button"
