@@ -1,4 +1,4 @@
-import { TpPriority, TpSubject } from "@domain/enums";
+import { TpLesson, TpPriority, TpSubject } from "@domain/enums";
 import type { PeriodSubjectDto } from "@domain/schemas";
 
 import {
@@ -45,7 +45,13 @@ export const DECEMBER_EXAM_SUBJECTS: PeriodSubjectDto[] = [
                 priority: TpPriority.High,
                 study: STUDY_MULTIPLES,
             },
-            { title: "Frações", description: "Comparar, equivalentes, simplificar, somar e subtrair, fração de uma quantidade", priority: TpPriority.High, study: STUDY_FRACTIONS },
+            {
+                title: "Frações",
+                description: "Comparar, equivalentes, simplificar, somar e subtrair, fração de uma quantidade",
+                priority: TpPriority.High,
+                lesson: TpLesson.Fraction,
+                study: STUDY_FRACTIONS,
+            },
             { title: "Decimais e porcentagem", description: "Operações com decimais e dinheiro, 10%, 25% e 50% de um valor", priority: TpPriority.High, study: STUDY_DECIMALS },
             {
                 title: "Medidas",
@@ -53,7 +59,7 @@ export const DECEMBER_EXAM_SUBJECTS: PeriodSubjectDto[] = [
                 priority: TpPriority.Medium,
             },
             { title: "Geometria", description: "Ângulos (reto, agudo, obtuso), polígonos pelo número de lados, sólidos (faces, vértices, arestas)", priority: TpPriority.Medium },
-            { title: "Sistemas de numeração", description: "Números romanos, valor posicional", priority: TpPriority.Medium },
+            { title: "Sistemas de numeração", description: "Números romanos, valor posicional", priority: TpPriority.Medium, lesson: TpLesson.RomanNumeral },
             { title: "Gráficos e probabilidade", description: "Ler tabelas e gráficos de barras, chance de um evento (ex.: dado)", priority: TpPriority.Medium },
         ],
         quiz: {
@@ -343,6 +349,7 @@ export const DECEMBER_EXAM_SUBJECTS: PeriodSubjectDto[] = [
                 title: "Tempo histórico e fontes",
                 description: "Século, década, a.C. e d.C., como descobrir o século de um ano; tipos de fontes históricas",
                 priority: TpPriority.High,
+                lesson: TpLesson.BeforeChrist,
                 study: STUDY_HISTORICAL_TIME,
             },
             {

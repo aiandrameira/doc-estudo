@@ -31,6 +31,14 @@ function childRoutes(period: PeriodDto): Route[] {
                     data: { subjectId: item.subject },
                     loadComponent: () => import("./pages/subject-period/subject-period.page").then(c => c.SubjectPeriodPage),
                 },
+                ...period.lessons
+                    .filter(lesson => lesson.subject === item.subject)
+                    .map(lesson => ({
+                        path: `lesson/${lesson.id}`,
+                        title: lesson.title,
+                        data: { breadcrumb: lesson.title, lessonId: lesson.id },
+                        loadComponent: () => import("./pages/lesson-period/lesson-period.page").then(c => c.LessonPeriodPage),
+                    })),
                 ...item.topics.flatMap(topic =>
                     topic.study
                         ? [
@@ -45,12 +53,14 @@ function childRoutes(period: PeriodDto): Route[] {
                 ),
             ],
         })),
-        ...period.lessons.map(lesson => ({
-            path: `lesson/${lesson.id}`,
-            title: lesson.title,
-            data: { breadcrumb: lesson.title, lessonId: lesson.id },
-            loadComponent: () => import("./pages/lesson-period/lesson-period.page").then(c => c.LessonPeriodPage),
-        })),
+        ...period.lessons
+            .filter(lesson => !period.subjects.some(item => item.subject === lesson.subject))
+            .map(lesson => ({
+                path: `lesson/${lesson.id}`,
+                title: lesson.title,
+                data: { breadcrumb: lesson.title, lessonId: lesson.id },
+                loadComponent: () => import("./pages/lesson-period/lesson-period.page").then(c => c.LessonPeriodPage),
+            })),
         ...(period.exam
             ? [
                   {

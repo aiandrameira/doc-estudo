@@ -1,12 +1,12 @@
 <header class="flex items-center gap-2 border-b border-border px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
-    <ai-button variant="ghost" size="sm" icon="menu-fold" class="lg:hidden" aria-label="Abrir menu" aria-controls="sidenav" [attr.aria-expanded]="sidenav.mobileOpen()" (click)="sidenav.toggleMobile()" />
+    <ai-button variant="ghost" size="sm" icon="menu-fold" class="shrink-0 lg:hidden" aria-label="Abrir menu" aria-controls="sidenav" [attr.aria-expanded]="sidenav.mobileOpen()" (click)="sidenav.toggleMobile()" />
 
-    <!-- Celular: Início › … › penúltimo › atual -->
-    <ai-breadcrumb-content class="min-w-0 flex-1 md:hidden">
+    <!-- Celular: Início › … › atual -->
+    <nav aria-label="Você está em" class="min-w-0 flex-1 md:hidden">
         <ai-breadcrumb-list class="flex-nowrap">
             @let compact = compactCrumbs();
             @if (compact.first; as first) {
-            <ai-breadcrumb-item class="shrink-0">
+            <ai-breadcrumb-item>
                 <ai-breadcrumb-link [link]="first.path || '/'">{{ first.label }}</ai-breadcrumb-link>
             </ai-breadcrumb-item>
             <ai-breadcrumb-separator />
@@ -15,19 +15,13 @@
             <ai-breadcrumb-ellipsis [hiddenItems]="compact.hidden" />
             <ai-breadcrumb-separator />
             }
-            @for (crumb of compact.tail; track crumb.path; let last = $last) {
-            <ai-breadcrumb-item class="min-w-0">
-                @if (last) {
-                <ai-breadcrumb-page class="block truncate">{{ crumb.label }}</ai-breadcrumb-page>
-                } @else {
-                <ai-breadcrumb-link class="block truncate" [link]="crumb.path || '/'">{{ crumb.label }}</ai-breadcrumb-link>
-                }
+            @if (compact.current; as current) {
+            <ai-breadcrumb-item>
+                <ai-breadcrumb-page><span class="inline-block max-w-[45vw] truncate align-bottom">{{ current.label }}</span></ai-breadcrumb-page>
             </ai-breadcrumb-item>
-            @if (!last) {
-            <ai-breadcrumb-separator />
-            } }
+            }
         </ai-breadcrumb-list>
-    </ai-breadcrumb-content>
+    </nav>
 
     <!-- Tablet e computador: caminho completo -->
     <ai-breadcrumb-content class="hidden min-w-0 flex-1 md:block">
@@ -50,6 +44,7 @@
     <ai-button
         variant="ghost"
         size="sm"
+        class="shrink-0"
         [icon]="theme.isDark() ? 'sun' : 'moon-clear'"
         [attr.aria-label]="theme.isDark() ? 'Usar tema claro' : 'Usar tema escuro'"
         (click)="theme.toggle()"

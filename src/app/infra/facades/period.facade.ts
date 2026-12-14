@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, signal } from "@angular/core";
-import { daysBetween, todayIso } from "@core/utils";
+import { daysBetween, lessonPath, todayIso } from "@core/utils";
 import { TpSubject } from "@domain/enums";
 import { OptionLetter, PeriodDto, QuestionSetDto } from "@domain/schemas";
 import type { QuizStatus } from "@domain/types";
@@ -44,6 +44,14 @@ export class PeriodFacade {
     });
 
     readonly #progressState = this.#progress.state;
+
+    lessonPath(lesson: { id: string; subject: string }): string {
+        return lessonPath(
+            this.basePath,
+            this.period().subjects.map(item => item.subject),
+            lesson,
+        );
+    }
 
     setKey(setId: string): string {
         return `${this.periodKey}/${setId}`;
