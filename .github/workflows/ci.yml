@@ -31,13 +31,6 @@ jobs:
             - name: 📦 Build project
               run: npm run build
 
-            - name: 📤 Guardar o build para pré-visualização
-              uses: actions/upload-artifact@v4
-              with:
-                  name: preview
-                  path: dist/doc-estudo/browser
-                  retention-days: 3
-
             - name: ✅ All checks passed
               if: success()
               run: echo "✅ Todos os checks passaram com sucesso!"
