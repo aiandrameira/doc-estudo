@@ -70,7 +70,7 @@
                 >
                     <ai-icon [icon]="node.icon" size="sm" />
                     <span class="min-w-0 flex-1 truncate" [class.font-bold]="node.depth === 0">{{ node.label }}</span>
-                    <ai-icon icon="arrow-right-s" size="sm" class="transition-transform duration-150" [class.rotate-90]="expanded" />
+                    <ai-icon icon="arrow-right-s" size="sm" class="inline-flex shrink-0 transition-transform duration-150" [class.rotate-90]="expanded" />
                 </button>
                 @if (expanded) {
                 <ul class="ml-4 flex flex-col gap-y-0.5 border-l border-border pl-2">
