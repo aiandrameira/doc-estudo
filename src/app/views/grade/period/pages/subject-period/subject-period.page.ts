@@ -19,7 +19,10 @@ import { PageSection, Quiz, TopicList } from "../../components";
                 </div>
 
                 <app-page-section title="O que estudar">
-                    <app-topic-list [topics]="content.topics" />
+                    @if (studyCount()) {
+                        <p class="text-sm text-muted-foreground">Toque em <strong>Estudar</strong> para ler a explicação com exemplos e fazer as questões do tópico.</p>
+                    }
+                    <app-topic-list [topics]="content.topics" [subjectPath]="subjectPath()" />
                 </app-page-section>
 
                 <h2 id="quiz" class="scroll-mt-4 font-title text-xl font-bold text-primary">{{ content.quiz.title }} · {{ content.quiz.questions.length }} questões</h2>
@@ -36,6 +39,8 @@ export class SubjectPeriodPage {
 
     protected readonly content = computed(() => this.#facade.period().subjects.find(item => item.subject === this.subjectId()) ?? null);
     protected readonly meta = computed(() => subjectMeta(this.subjectId()));
+    protected readonly subjectPath = computed(() => `${this.#facade.basePath}/subject/${this.subjectId()}`);
+    protected readonly studyCount = computed(() => this.content()?.topics.filter(topic => topic.study).length ?? 0);
 
     protected scrollToQuiz(): void {
         document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" });

@@ -8,4 +8,5 @@ export * from "./progress.schema";
 export * from "./question-set.schema";
 export * from "./question.schema";
 export * from "./schedule.schema";
+export * from "./study.schema";
 export * from "./topic.schema";
