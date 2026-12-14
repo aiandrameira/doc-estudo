@@ -13,14 +13,15 @@ import { Quiz } from "../../components";
     template: `
         @if (data(); as data) {
             <div class="main">
-                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <ai-heading
+                        class="min-w-0 md:flex-1"
                         [icon]="meta().icon"
                         [iconClass]="meta().tone.text"
                         [title]="meta().label + ' · ' + data.set.questions.length + ' questões'"
                         [description]="'Treino extra · ' + data.round.title"
                     />
-                    <div class="flex gap-2">
+                    <div class="flex shrink-0 flex-wrap gap-2 whitespace-nowrap">
                         <a ai-button variant="outline" icon="book-open" [routerLink]="base + '/subject/' + data.set.subject">Resumo</a>
                         <a ai-button variant="outline" icon="sparkling" [routerLink]="base + '/practice'" [queryParams]="{ round: data.round.id }">Rodadas</a>
                     </div>

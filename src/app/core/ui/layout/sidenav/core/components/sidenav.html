@@ -1,50 +1,103 @@
-<div class="flex h-screen overflow-hidden bg-background text-primary">
+<div class="flex h-dvh overflow-hidden bg-background text-primary">
     @if (mobileOpen()) {
-    <button type="button" aria-label="Fechar menu" class="fixed inset-0 z-30 cursor-default bg-black/50 md:hidden" (click)="sidenav.closeMobile()"></button>
+    <button type="button" aria-label="Fechar menu" class="fixed inset-0 z-30 cursor-default bg-black/50 lg:hidden" (click)="sidenav.closeMobile()"></button>
     }
 
     <aside
-        class="fixed inset-y-0 left-0 z-40 flex h-full w-72 shrink-0 -translate-x-full flex-col border-r border-border bg-muted transition-transform duration-200 md:static md:z-auto md:w-(--sidenav-width) md:translate-x-0"
+        id="sidenav"
+        class="fixed inset-y-0 left-0 z-40 flex h-full w-[min(20rem,85vw)] shrink-0 -translate-x-full flex-col border-r border-border bg-muted shadow-xl transition-transform duration-200 lg:static lg:z-auto lg:w-(--sidenav-width) lg:translate-x-0 lg:shadow-none"
         [class.translate-x-0]="mobileOpen()"
         [class.transition-all]="!resizing()"
         [style.--sidenav-width.px]="collapsed() ? SIDENAV_COLLAPSED_WIDTH : width()"
     >
-        <ai-sidenav-brand [collapsed]="effectiveCollapsed()" />
+        <div class="flex items-center">
+            <ai-sidenav-brand class="min-w-0 flex-1" [collapsed]="effectiveCollapsed()" />
+            <button
+                type="button"
+                aria-label="Fechar menu"
+                class="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary lg:hidden"
+                (click)="sidenav.closeMobile()"
+            >
+                <ai-icon icon="close" size="sm" />
+            </button>
+        </div>
 
-        <div class="flex-1 overflow-y-auto py-4">
-            @for (group of groups(); track group.label) {
-            <div class="px-3 pb-4">
-                @if (!effectiveCollapsed()) {
-                <p class="truncate px-2 pb-2 text-xs font-title font-bold tracking-wider uppercase text-muted-foreground">{{ group.label }}</p>
+        <div class="flex-1 overflow-y-auto overscroll-contain py-4">
+            @if (effectiveCollapsed()) {
+            @for (group of flat(); track group.label) {
+            <nav class="flex flex-col gap-y-1 px-3 pb-4" [attr.aria-label]="group.label">
+                @for (node of group.nodes; track node.id) {
+                <a
+                    [routerLink]="node.path"
+                    routerLinkActive="bg-primary/10 text-primary"
+                    [routerLinkActiveOptions]="{ exact: node.exact ?? false }"
+                    [aiPosition]="'right'"
+                    [aiTooltip]="node.label"
+                    class="flex items-center justify-center rounded-md px-2 py-2 text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                    [attr.aria-label]="node.label"
+                >
+                    <ai-icon [icon]="node.icon" size="sm" />
+                </a>
                 }
-
-                <nav class="flex flex-col gap-y-1" [attr.aria-label]="group.label">
-                    @for (item of group.items; track item.path) {
-                    <a
-                        [routerLink]="item.path"
-                        routerLinkActive="bg-primary/10 text-primary"
-                        [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
-                        [aiPosition]="'right'"
-                        [aiTooltip]="effectiveCollapsed() ? item.label : ''"
-                        [class.justify-center]="effectiveCollapsed()"
-                        class="flex min-w-0 items-center gap-2 rounded-md font-text font-semibold px-2 py-1.5 text-sm text-muted-foreground hover:bg-primary/10 hover:text-primary"
-                        (click)="sidenav.closeMobile()"
-                    >
-                        <ai-icon [icon]="item.icon" size="sm" />
-                        @if (!effectiveCollapsed()) {
-                        <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+            </nav>
+            }
+            } @else {
+            @for (group of tree(); track group.label) {
+            <div class="px-3 pb-4">
+                <p class="truncate px-2 pb-2 font-title text-xs font-bold tracking-wider text-muted-foreground uppercase">{{ group.label }}</p>
+                <nav [attr.aria-label]="group.label">
+                    <ul class="flex flex-col gap-y-0.5">
+                        @for (node of group.nodes; track node.id) {
+                        <ng-container *ngTemplateOutlet="item; context: { $implicit: node }" />
                         }
-                    </a>
-                    }
+                    </ul>
                 </nav>
             </div>
             }
+            }
         </div>
+
+        <ng-template #item let-node>
+            <li>
+                @if (node.nodes.length) {
+                @let expanded = isOpen(node);
+                <button
+                    type="button"
+                    class="flex w-full min-w-0 items-center gap-2 rounded-md px-2 py-2.5 text-left font-text text-sm font-semibold hover:bg-primary/10 hover:text-primary lg:py-1.5"
+                    [class]="containsActive(node) ? 'text-primary' : 'text-muted-foreground'"
+                    [attr.aria-expanded]="expanded"
+                    (click)="toggleNode(node)"
+                >
+                    <ai-icon [icon]="node.icon" size="sm" />
+                    <span class="min-w-0 flex-1 truncate" [class.font-bold]="node.depth === 0">{{ node.label }}</span>
+                    <ai-icon icon="arrow-right-s" size="sm" class="inline-flex shrink-0 transition-transform duration-150" [class.rotate-90]="expanded" />
+                </button>
+                @if (expanded) {
+                <ul class="ml-4 flex flex-col gap-y-0.5 border-l border-border pl-2">
+                    @for (child of node.nodes; track child.id) {
+                    <ng-container *ngTemplateOutlet="item; context: { $implicit: child }" />
+                    }
+                </ul>
+                }
+                } @else {
+                <a
+                    [routerLink]="node.path"
+                    routerLinkActive="bg-primary/10 text-primary"
+                    ariaCurrentWhenActive="page"
+                    [routerLinkActiveOptions]="{ exact: node.exact ?? false }"
+                    class="flex min-w-0 items-center gap-2 rounded-md px-2 py-2.5 font-text text-sm font-semibold text-muted-foreground hover:bg-primary/10 hover:text-primary lg:py-1.5"
+                >
+                    <ai-icon [icon]="node.icon" size="sm" />
+                    <span class="min-w-0 flex-1 truncate">{{ node.label }}</span>
+                </a>
+                }
+            </li>
+        </ng-template>
 
         <div class="flex flex-col gap-0.5 border-t border-border p-2">
             <button
                 type="button"
-                class="flex min-w-0 items-center gap-2 rounded-md font-text font-semibold px-2 py-1.5 text-sm text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                class="flex min-w-0 items-center gap-2 rounded-md px-2 py-2.5 font-text text-sm font-semibold text-muted-foreground hover:bg-primary/10 hover:text-primary lg:py-1.5"
                 [class.justify-center]="effectiveCollapsed()"
                 [aiPosition]="'right'"
                 [aiTooltip]="effectiveCollapsed() ? 'Tema' : ''"
@@ -59,7 +112,7 @@
 
         @if (!effectiveCollapsed()) {
         <div
-            class="absolute top-0 right-0 hidden h-full w-1 cursor-col-resize hover:bg-primary/30 md:block"
+            class="absolute top-0 right-0 hidden h-full w-1 cursor-col-resize hover:bg-primary/30 lg:block"
             aiResizeHandle
             [(width)]="width"
             [min]="SIDENAV_MIN_WIDTH"
@@ -72,17 +125,17 @@
         <button
             type="button"
             [attr.aria-label]="collapsed() ? 'Expandir menu' : 'Recolher menu'"
-            class="absolute top-1/2 right-0 hidden h-10 w-5 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground shadow-sm hover:bg-border hover:text-foreground md:flex"
+            class="absolute top-1/2 right-0 hidden h-10 w-5 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground shadow-sm hover:bg-border hover:text-foreground lg:flex"
             (click)="toggleCollapsed()"
         >
             <ai-icon [icon]="collapsed() ? 'arrow-right-s' : 'arrow-left-s'" size="sm" />
         </button>
     </aside>
 
-    <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+    <div class="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <ai-sidenav-header />
 
-        <main #content class="min-h-0 flex-1 overflow-y-auto" (scroll)="onContentScroll()">
+        <main #content class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto" (scroll)="onContentScroll()">
             <router-outlet />
         </main>
 
@@ -90,7 +143,7 @@
         <button
             type="button"
             aria-label="Voltar ao topo"
-            class="absolute right-5 bottom-14 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition hover:opacity-90"
+            class="absolute right-4 bottom-14 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition hover:opacity-90 sm:right-5"
             (click)="scrollToTop()"
         >
             <ai-icon icon="arrow-up" class="text-primary-foreground" />

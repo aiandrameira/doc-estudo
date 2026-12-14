@@ -16,9 +16,15 @@ import { PageSection, Quiz, StudyBlock } from "../../components";
             @let study = data.topic.study!;
             @let priority = data.topic.priority | priority;
             <div class="main">
-                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <ai-heading [icon]="meta().icon" [iconClass]="meta().tone.text" [title]="data.topic.title" [description]="meta().label + ' · ' + data.topic.description" />
-                    <ai-button icon="arrow-down" variant="outline" class="self-start sm:self-auto" (click)="scrollToQuiz()">Ir para as questões</ai-button>
+                <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                    <ai-heading
+                        class="min-w-0 md:flex-1"
+                        [icon]="meta().icon"
+                        [iconClass]="meta().tone.text"
+                        [title]="data.topic.title"
+                        [description]="meta().label + ' · ' + data.topic.description"
+                    />
+                    <ai-button icon="arrow-down" variant="outline" class="shrink-0 self-start whitespace-nowrap" (click)="scrollToQuiz()">Ir para as questões</ai-button>
                 </div>
 
                 <app-page-section>
@@ -42,12 +48,23 @@ import { PageSection, Quiz, StudyBlock } from "../../components";
 
                 <nav class="flex flex-col gap-2 sm:flex-row sm:justify-between" aria-label="Outros tópicos">
                     @if (data.previous; as previous) {
-                        <a ai-button variant="outline" icon="arrow-left" [routerLink]="subjectBase() + '/topic/' + previous.study!.id">{{ previous.title }}</a>
+                        <a
+                            ai-button
+                            variant="outline"
+                            icon="arrow-left"
+                            class="h-auto min-h-10 py-2 whitespace-normal"
+                            [routerLink]="subjectBase() + '/topic/' + previous.study!.id"
+                            >{{ previous.title }}</a
+                        >
                     } @else {
-                        <a ai-button variant="outline" icon="arrow-left" [routerLink]="subjectBase()">Voltar para {{ meta().label }}</a>
+                        <a ai-button variant="outline" icon="arrow-left" class="h-auto min-h-10 py-2 whitespace-normal" [routerLink]="subjectBase()"
+                            >Voltar para {{ meta().label }}</a
+                        >
                     }
                     @if (data.next; as next) {
-                        <a ai-button icon="arrow-right" [routerLink]="subjectBase() + '/topic/' + next.study!.id">Próximo: {{ next.title }}</a>
+                        <a ai-button icon="arrow-right" class="h-auto min-h-10 py-2 whitespace-normal" [routerLink]="subjectBase() + '/topic/' + next.study!.id"
+                            >Próximo: {{ next.title }}</a
+                        >
                     }
                 </nav>
             </div>
