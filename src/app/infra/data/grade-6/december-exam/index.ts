@@ -2,8 +2,18 @@ import { TpLesson, TpPeriod, TpSubject } from "@domain/enums";
 import type { PeriodDto } from "@domain/schemas";
 
 import { DECEMBER_EXAM_FINAL } from "./exam.data";
-import { BEFORE_CHRIST_QUIZ, FRACTION_QUIZ, ROMAN_NUMERAL_QUIZ } from "./lesson";
-import { PRACTICE_ROUND_1, PRACTICE_ROUND_2, PRACTICE_ROUND_3, PRACTICE_ROUND_4, PRACTICE_ROUND_5, PRACTICE_ROUND_6, PRACTICE_ROUND_7, PRACTICE_ROUND_8 } from "./practice";
+import { BEFORE_CHRIST_QUIZ, FRACTION_QUIZ, MIXTURES_QUIZ, ROMAN_NUMERAL_QUIZ } from "./lesson";
+import {
+    PRACTICE_ROUND_1,
+    PRACTICE_ROUND_2,
+    PRACTICE_ROUND_3,
+    PRACTICE_ROUND_4,
+    PRACTICE_ROUND_5,
+    PRACTICE_ROUND_6,
+    PRACTICE_ROUND_7,
+    PRACTICE_ROUND_8,
+    PRACTICE_ROUND_9,
+} from "./practice";
 import { DECEMBER_EXAM_SCHEDULE } from "./schedule.data";
 import { DECEMBER_EXAM_SUBJECTS } from "./subject.data";
 
@@ -40,7 +50,14 @@ export const DECEMBER_EXAM: PeriodDto = {
             description: "Qual data é mais antiga, quando somar ou subtrair, séculos a.C. e uma calculadora do tempo.",
             quiz: BEFORE_CHRIST_QUIZ,
         },
+        {
+            id: TpLesson.Mixtures,
+            subject: TpSubject.Science,
+            title: "Misturas homogêneas e heterogêneas",
+            description: "Como reconhecer cada tipo, contar as fases, as pegadinhas da prova e um jogo para treinar.",
+            quiz: MIXTURES_QUIZ,
+        },
     ],
     exam: DECEMBER_EXAM_FINAL,
-    practices: [PRACTICE_ROUND_8, PRACTICE_ROUND_7, PRACTICE_ROUND_6, PRACTICE_ROUND_5, PRACTICE_ROUND_4, PRACTICE_ROUND_3, PRACTICE_ROUND_2, PRACTICE_ROUND_1],
+    practices: [PRACTICE_ROUND_9, PRACTICE_ROUND_8, PRACTICE_ROUND_7, PRACTICE_ROUND_6, PRACTICE_ROUND_5, PRACTICE_ROUND_4, PRACTICE_ROUND_3, PRACTICE_ROUND_2, PRACTICE_ROUND_1],
 };

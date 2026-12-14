@@ -1,0 +1,139 @@
+<app-page-section title="1. Substância pura ou mistura?">
+    <div class="grid gap-3 sm:grid-cols-2">
+        <div class="flex flex-col gap-1 rounded-xl border border-sky-500/30 bg-sky-500/5 p-4">
+            <strong class="font-title text-lg text-sky-700 dark:text-sky-300">Substância pura</strong>
+            <p class="text-primary">Tem <strong>um só componente</strong>.</p>
+            <p class="text-sm text-muted-foreground">Ex.: água destilada, ouro puro, gás oxigênio.</p>
+        </div>
+        <div class="flex flex-col gap-1 rounded-xl border border-violet-500/30 bg-violet-500/5 p-4">
+            <strong class="font-title text-lg text-violet-700 dark:text-violet-300">Mistura</strong>
+            <p class="text-primary">Tem <strong>dois ou mais componentes</strong> juntos.</p>
+            <p class="text-sm text-muted-foreground">Ex.: água com sal, água com óleo, ar, café.</p>
+        </div>
+    </div>
+    <p class="text-primary">Toda mistura é de um destes dois tipos: <strong>homogênea</strong> ou <strong>heterogênea</strong>. Quem decide é o que a gente vê.</p>
+</app-page-section>
+
+<app-page-section title="2. Homogênea × heterogênea">
+    <div class="grid gap-3 sm:grid-cols-2">
+        <div class="flex flex-col gap-2 rounded-xl border-2 border-emerald-500/40 bg-emerald-500/5 p-4">
+            <strong class="font-title text-xl text-emerald-700 dark:text-emerald-300">Homogênea</strong>
+            <p class="text-primary"><strong>Homo</strong> = igual. Parece <strong>uma coisa só</strong>: não dá para ver as partes, nem com lupa.</p>
+            <p class="font-bold text-primary">1 fase</p>
+            <p class="text-sm text-muted-foreground">Água com sal dissolvido · álcool com água · ar filtrado · vinagre</p>
+        </div>
+        <div class="flex flex-col gap-2 rounded-xl border-2 border-orange-500/40 bg-orange-500/5 p-4">
+            <strong class="font-title text-xl text-orange-700 dark:text-orange-300">Heterogênea</strong>
+            <p class="text-primary"><strong>Hetero</strong> = diferente. Dá para <strong>ver partes diferentes</strong>.</p>
+            <p class="font-bold text-primary">2 fases ou mais</p>
+            <p class="text-sm text-muted-foreground">Água com óleo · água com areia · granito · salada de frutas</p>
+        </div>
+    </div>
+    <app-callout tone="tip" title="A pergunta que resolve tudo">
+        Olhando a mistura, dá para ver <strong>partes diferentes</strong>? <strong>Sim</strong> → heterogênea. <strong>Não</strong>, parece uma coisa só → homogênea.
+    </app-callout>
+</app-page-section>
+
+<app-page-section title="3. Contando as fases">
+    <p class="text-primary"><strong>Fase</strong> é cada parte da mistura com o mesmo aspecto. Conte as faixas diferentes no copo:</p>
+    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        @for (glass of glasses; track glass.title) {
+        @let type = typeLabel[glass.type];
+        <div class="flex flex-col items-center gap-2 rounded-xl border border-border p-3 text-center">
+            <div class="relative flex h-32 w-20 flex-col-reverse overflow-hidden rounded-b-2xl border-x-2 border-b-2 border-slate-400/70 dark:border-slate-400/50" aria-hidden="true">
+                @for (layer of glass.layers; track layer.label) {
+                <div class="relative w-full border-t border-black/10" [class]="layer.color" [style.height.%]="layer.size">
+                    @for (dot of dotsOf(layer); track dot) {
+                    <span class="absolute h-1.5 w-1.5 rounded-full" [class]="layer.dots!" [style.left.%]="(dot * 37) % 90 + 3" [style.top.%]="(dot * 53) % 80 + 8"></span>
+                    }
+                </div>
+                }
+            </div>
+            <strong class="text-sm text-primary">{{ glass.title }}</strong>
+            <span class="rounded-full px-2.5 py-0.5 text-xs font-extrabold" [class]="type.classes">{{ type.label }} · {{ glass.phases }} {{ glass.phases === 1 ? "fase" : "fases" }}</span>
+            <p class="text-xs text-muted-foreground">{{ glass.note }}</p>
+        </div>
+        }
+    </div>
+    <app-callout tone="remember">
+        Componente dissolvido <strong>não</strong> conta como fase. Em água + sal dissolvido + óleo há <strong>2 fases</strong>: a água salgada e o óleo.
+    </app-callout>
+</app-page-section>
+
+<app-page-section title="4. Pegadinhas que caem na prova">
+    <div class="flex flex-col gap-3">
+        @for (trap of traps; track trap.title) {
+        <app-callout tone="warning" [title]="trap.title">{{ trap.text }}</app-callout>
+        }
+    </div>
+</app-page-section>
+
+<app-page-section title="5. Jogo: classifique a mistura">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="text-sm text-muted-foreground">Toque em <strong>Homogênea</strong> ou <strong>Heterogênea</strong> em cada uma.</p>
+        <span class="rounded-full bg-muted px-3 py-1 text-sm font-bold text-primary" aria-live="polite">{{ score() }} de {{ answered() }} certas · {{ answered() }}/{{ challenges.length }}</span>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2">
+        @for (item of challenges; track item.name; let index = $index) {
+        @let choice = choices()[index];
+        <li class="flex flex-col gap-2 rounded-xl border border-border p-3">
+            <strong class="text-primary">{{ item.name }}</strong>
+            <div class="grid grid-cols-2 gap-2">
+                <button
+                    type="button"
+                    class="min-h-11 rounded-lg border-2 px-2 text-sm font-bold transition-colors disabled:cursor-default"
+                    [class]="!choice ? 'border-emerald-500/50 text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300' : item.answer === 'homogeneous' ? 'border-emerald-600 bg-emerald-600 text-white' : choice === 'homogeneous' ? 'border-red-500 bg-red-500/10 text-red-700 line-through dark:text-red-300' : 'border-border text-muted-foreground'"
+                    [disabled]="!!choice"
+                    (click)="choose(index, 'homogeneous')"
+                >
+                    Homogênea
+                </button>
+                <button
+                    type="button"
+                    class="min-h-11 rounded-lg border-2 px-2 text-sm font-bold transition-colors disabled:cursor-default"
+                    [class]="!choice ? 'border-orange-500/50 text-orange-700 hover:bg-orange-500/10 dark:text-orange-300' : item.answer === 'heterogeneous' ? 'border-orange-600 bg-orange-600 text-white' : choice === 'heterogeneous' ? 'border-red-500 bg-red-500/10 text-red-700 line-through dark:text-red-300' : 'border-border text-muted-foreground'"
+                    [disabled]="!!choice"
+                    (click)="choose(index, 'heterogeneous')"
+                >
+                    Heterogênea
+                </button>
+            </div>
+            @if (choice) {
+            <p class="text-sm" [class]="choice === item.answer ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'">
+                <strong>{{ choice === item.answer ? "Certo!" : "Não foi dessa vez." }}</strong> {{ item.why }}
+            </p>
+            }
+        </li>
+        }
+    </ul>
+    @if (finished()) {
+    <app-callout [tone]="score() >= 10 ? 'success' : 'tip'" [title]="'Você acertou ' + score() + ' de ' + challenges.length">
+        {{ score() >= 10 ? "Mandou bem! Agora faça as questões lá embaixo." : "Releia as partes 2 e 4 e jogue de novo." }}
+        <button type="button" class="ml-1 font-bold underline" (click)="resetGame()">Jogar de novo</button>
+    </app-callout>
+    }
+</app-page-section>
+
+<app-page-section title="6. E como separar?">
+    <div class="overflow-x-auto rounded-xl border border-border">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-muted">
+                <tr>
+                    <th scope="col" class="px-3 py-2 font-bold text-primary">Mistura</th>
+                    <th scope="col" class="px-3 py-2 font-bold text-primary">Tipo</th>
+                    <th scope="col" class="px-3 py-2 font-bold text-primary">Método</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+                @for (row of separation; track row.mixture) {
+                <tr>
+                    <td class="px-3 py-2 text-primary">{{ row.mixture }}</td>
+                    <td class="px-3 py-2 text-muted-foreground">{{ row.type }}</td>
+                    <td class="px-3 py-2 font-semibold text-primary">{{ row.method }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-sm text-muted-foreground">Heterogênea: geralmente métodos simples (catação, peneira, ímã, filtro, decantação). Homogênea: precisa de calor (evaporação ou destilação).</p>
+</app-page-section>
