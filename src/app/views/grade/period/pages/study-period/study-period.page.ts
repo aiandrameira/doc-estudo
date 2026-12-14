@@ -2,7 +2,7 @@ import { AiButton } from "@aiandralves/ai-ui";
 import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { PriorityPipe, subjectMeta } from "@core/pipes";
-import { AiHeading } from "@core/ui";
+import { AiHeading, AppBackLink } from "@core/ui";
 import { TpSubject } from "@domain/enums";
 import { PeriodFacade } from "@infra/facades";
 
@@ -10,12 +10,13 @@ import { PageSection, Quiz, StudyBlock } from "../../components";
 
 @Component({
     selector: "app-study-period",
-    imports: [AiButton, AiHeading, PageSection, PriorityPipe, Quiz, RouterLink, StudyBlock],
+    imports: [AiButton, AiHeading, AppBackLink, PageSection, PriorityPipe, Quiz, RouterLink, StudyBlock],
     template: `
         @if (data(); as data) {
             @let study = data.topic.study!;
             @let priority = data.topic.priority | priority;
             <div class="main">
+                <app-back-link [link]="subjectBase()" [label]="meta().label" />
                 <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <ai-heading
                         class="min-w-0 md:flex-1"

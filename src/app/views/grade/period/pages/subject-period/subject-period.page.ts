@@ -1,7 +1,7 @@
 import { AiButton } from "@aiandralves/ai-ui";
 import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
 import { subjectMeta } from "@core/pipes";
-import { AiHeading } from "@core/ui";
+import { AiHeading, AppBackLink } from "@core/ui";
 import { TpSubject, tpLessonMap } from "@domain/enums";
 import { PeriodFacade } from "@infra/facades";
 
@@ -9,10 +9,11 @@ import { PageSection, Quiz, SubjectCard, TopicList } from "../../components";
 
 @Component({
     selector: "app-subject-period",
-    imports: [AiButton, AiHeading, PageSection, Quiz, SubjectCard, TopicList],
+    imports: [AiButton, AiHeading, AppBackLink, PageSection, Quiz, SubjectCard, TopicList],
     template: `
         @if (content(); as content) {
             <div class="main">
+                <app-back-link [link]="base" label="Visão geral" />
                 <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <ai-heading class="min-w-0 md:flex-1" [icon]="meta().icon" [iconClass]="meta().tone.text" [title]="meta().label" [description]="content.summary" />
                     <ai-button icon="arrow-down" variant="outline" class="shrink-0 self-start whitespace-nowrap" (click)="scrollToQuiz()">Ir para as questões</ai-button>

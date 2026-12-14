@@ -2,17 +2,18 @@ import { AiButton } from "@aiandralves/ai-ui";
 import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { subjectMeta } from "@core/pipes";
-import { AiHeading } from "@core/ui";
+import { AiHeading, AppBackLink } from "@core/ui";
 import { PeriodFacade } from "@infra/facades";
 
 import { Quiz } from "../../components";
 
 @Component({
     selector: "app-practice-set",
-    imports: [AiButton, AiHeading, Quiz, RouterLink],
+    imports: [AiButton, AiHeading, AppBackLink, Quiz, RouterLink],
     template: `
         @if (data(); as data) {
             <div class="main">
+                <app-back-link [link]="base + '/practice'" label="Treino extra" [queryParams]="{ round: data.round.id }" />
                 <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <ai-heading
                         class="min-w-0 md:flex-1"

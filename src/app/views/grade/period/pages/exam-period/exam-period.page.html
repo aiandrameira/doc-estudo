@@ -1,4 +1,5 @@
 <div class="main">
+    <app-back-link [link]="base" label="Visão geral" />
     @if (exam.exam(); as data) {
     <ai-heading icon="timer" [title]="data.title" [description]="data.quiz.description ?? ''" />
 

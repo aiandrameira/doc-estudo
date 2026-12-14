@@ -1,6 +1,6 @@
 import { AiAlertDialogService, AiButton, AiIcon, AiProgressBar } from "@aiandralves/ai-ui";
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
-import { AiHeading } from "@core/ui";
+import { AiHeading, AppBackLink } from "@core/ui";
 import { formatClock } from "@core/utils";
 import { ExamFacade, PeriodFacade } from "@infra/facades";
 
@@ -10,7 +10,7 @@ const LOW_TIME_MS = 10 * 60_000;
 
 @Component({
     selector: "app-exam-period",
-    imports: [AiButton, AiIcon, AiProgressBar, AiHeading, Quiz],
+    imports: [AiButton, AiIcon, AiProgressBar, AiHeading, AppBackLink, Quiz],
     providers: [ExamFacade],
     templateUrl: "./exam-period.page.html",
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +19,7 @@ export class ExamPeriodPage {
     #period = inject(PeriodFacade);
     #alertDialog = inject(AiAlertDialogService);
     protected readonly exam = inject(ExamFacade);
+    protected readonly base = this.#period.basePath;
 
     protected readonly clock = computed(() => formatClock(this.exam.remainingMs()));
     protected readonly lowTime = computed(() => this.exam.remainingMs() < LOW_TIME_MS);
