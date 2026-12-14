@@ -2,7 +2,7 @@ import { TpLesson, TpPeriod, TpSubject } from "@domain/enums";
 import type { PeriodDto } from "@domain/schemas";
 
 import { DECEMBER_EXAM_FINAL } from "./exam.data";
-import { BEFORE_CHRIST_QUIZ, FRACTION_QUIZ, MIXTURES_QUIZ, ROMAN_NUMERAL_QUIZ } from "./lesson";
+import { BEFORE_CHRIST_QUIZ, FRACTION_QUIZ, GCD_QUIZ, MIXTURES_QUIZ, ROMAN_NUMERAL_QUIZ } from "./lesson";
 import {
     PRACTICE_ROUND_1,
     PRACTICE_ROUND_2,
@@ -36,7 +36,7 @@ export const DECEMBER_EXAM: PeriodDto = {
             id: TpLesson.Fraction,
             subject: TpSubject.Math,
             title: "Frações",
-            description: "Ler, comparar, somar e calcular fração de um valor, com o método da barra para descobrir o total.",
+            description: "Ler, comparar, somar (com o método borboleta animado) e calcular fração de um valor, com o método da barra para descobrir o total.",
             quiz: FRACTION_QUIZ,
         },
         {
@@ -59,6 +59,13 @@ export const DECEMBER_EXAM: PeriodDto = {
             title: "Misturas homogêneas e heterogêneas",
             description: "Como reconhecer cada tipo, contar as fases, as pegadinhas da prova e um jogo para treinar.",
             quiz: MIXTURES_QUIZ,
+        },
+        {
+            id: TpLesson.Gcd,
+            subject: TpSubject.Math,
+            title: "MDC: máximo divisor comum",
+            description: "Três métodos (listar divisores, decomposição simultânea e divisões sucessivas), animação passo a passo, calculadora e problemas.",
+            quiz: GCD_QUIZ,
         },
     ],
     exam: DECEMBER_EXAM_FINAL,

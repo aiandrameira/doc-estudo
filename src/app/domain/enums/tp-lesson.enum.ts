@@ -5,6 +5,7 @@ export enum TpLesson {
     RomanNumeral = "roman-numeral",
     BeforeChrist = "before-christ",
     Mixtures = "mixtures",
+    Gcd = "gcd",
 }
 
 export const tpLessonMap = new Map<TpLesson, { label: string; icon: AiIconType }>([
@@ -12,4 +13,5 @@ export const tpLessonMap = new Map<TpLesson, { label: string; icon: AiIconType }
     [TpLesson.RomanNumeral, { label: "Números romanos", icon: "numbers" }],
     [TpLesson.BeforeChrist, { label: "Datas a.C.", icon: "history" }],
     [TpLesson.Mixtures, { label: "Misturas", icon: "flask" }],
+    [TpLesson.Gcd, { label: "MDC", icon: "calculator" }],
 ]);

@@ -1,0 +1,164 @@
+<app-page-section title="1. O que é o MDC">
+    <p class="text-primary">
+        <strong>MDC</strong> quer dizer <strong>Máximo Divisor Comum</strong>: o <strong>maior</strong> número que divide dois (ou mais) números <strong>ao mesmo tempo</strong>, sem
+        deixar resto.
+    </p>
+    <div class="grid gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-border p-3"><strong class="text-primary">Máximo</strong><p class="text-sm text-muted-foreground">o maior</p></div>
+        <div class="rounded-xl border border-border p-3"><strong class="text-primary">Divisor</strong><p class="text-sm text-muted-foreground">que divide sem sobrar</p></div>
+        <div class="rounded-xl border border-border p-3"><strong class="text-primary">Comum</strong><p class="text-sm text-muted-foreground">que serve para os dois</p></div>
+    </div>
+    <app-callout tone="tip" title="Quando usar o MDC?">
+        Quando o problema pede para <strong>dividir em partes iguais</strong>, do <strong>maior tamanho possível</strong> (ou no maior número de grupos), <strong>sem sobrar nada</strong>.
+    </app-callout>
+</app-page-section>
+
+<app-page-section title="2. Escolha os números">
+    <p class="text-sm text-muted-foreground">Todas as partes abaixo mudam com esses números. Comece com 24 e 36, depois teste outros (até {{ max }}).</p>
+    <div class="flex flex-wrap items-end gap-3">
+        <label class="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+            1º número
+            <input type="number" min="2" [max]="max" inputmode="numeric" class="h-11 w-24 rounded-lg border border-border bg-background text-center text-lg font-bold text-primary" [value]="first()" (input)="setFirst($event)" />
+        </label>
+        <label class="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+            2º número
+            <input type="number" min="2" [max]="max" inputmode="numeric" class="h-11 w-24 rounded-lg border border-border bg-background text-center text-lg font-bold text-primary" [value]="second()" (input)="setSecond($event)" />
+        </label>
+        @if (!result().error) {
+        <p class="rounded-xl bg-emerald-500/10 px-4 py-2 text-lg font-extrabold text-emerald-800 dark:text-emerald-200">MDC({{ first() }}, {{ second() }}) = {{ result().gcd }}</p>
+        }
+    </div>
+    @if (result().error) {
+    <app-callout tone="warning" title="Confira os números">{{ result().error }}</app-callout>
+    }
+</app-page-section>
+
+@let r = result();
+@if (!r.error) {
+<app-page-section title="3. Método 1 · Listar os divisores">
+    <p class="text-primary">Liste todos os divisores de cada número, marque os que aparecem nos dois e escolha o <strong>maior</strong>.</p>
+    <div class="flex flex-col gap-3">
+        @for (row of [{ n: r.a, list: r.divisorsA }, { n: r.b, list: r.divisorsB }]; track row.n) {
+        <div class="flex flex-col gap-1.5">
+            <strong class="text-sm text-primary">Divisores de {{ row.n }}:</strong>
+            <div class="flex flex-wrap gap-1.5">
+                @for (value of row.list; track value) {
+                <span
+                    class="min-w-9 rounded-lg border px-2 py-1 text-center text-sm font-bold"
+                    [class]="value === r.gcd ? 'border-emerald-600 bg-emerald-600 text-white' : r.common.includes(value) ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200' : 'border-border text-muted-foreground'"
+                    >{{ value }}</span
+                >
+                }
+            </div>
+        </div>
+        }
+    </div>
+    <p class="text-primary">Em comum: <strong>{{ r.common.join(", ") }}</strong>. O maior é <strong class="text-emerald-700 dark:text-emerald-300">{{ r.gcd }}</strong>.</p>
+    <app-callout tone="remember">Bom para números pequenos. Com números grandes, a lista fica enorme: aí os outros métodos são mais rápidos.</app-callout>
+</app-page-section>
+
+<app-page-section title="4. Método 2 · Decomposição simultânea">
+    <p class="text-primary">
+        Divida os <strong>dois números ao mesmo tempo</strong>, sempre por um número primo que divida <strong>os dois</strong>. Quando nenhum primo servir para os dois, pare. O MDC é a
+        <strong>multiplicação dos primos</strong> usados.
+    </p>
+    <app-step-player [count]="animation().length" [(index)]="step">
+        <div class="flex flex-col items-center gap-3">
+            <div class="flex">
+                <div class="flex flex-col border-r-4 border-primary pr-3 text-right font-mono text-xl font-bold text-primary">
+                    @for (row of r.simultaneous.rows; track $index; let i = $index) {
+                    <span class="h-9 leading-9 transition-opacity duration-500" [class.opacity-0]="i > visibleRows()">{{ row.values[0] }}, {{ row.values[1] }}</span>
+                    }
+                </div>
+                <div class="flex flex-col pl-3 font-mono text-xl font-bold text-emerald-700 dark:text-emerald-300">
+                    @for (row of r.simultaneous.rows; track $index; let i = $index) {
+                    <span class="h-9 leading-9 transition-opacity duration-500" [class.opacity-0]="i >= visibleRows() || row.prime === null">{{ row.prime ?? "" }}</span>
+                    }
+                </div>
+            </div>
+            @if (showProduct()) {
+            <p class="rounded-xl bg-emerald-500/10 px-4 py-2 text-center text-lg font-extrabold text-emerald-800 dark:text-emerald-200">
+                MDC = {{ r.simultaneous.primes.join(" × ") }} = {{ r.gcd }}
+            </p>
+            }
+            <p class="text-center text-primary">{{ animation()[step()].text }}</p>
+        </div>
+    </app-step-player>
+    <app-callout tone="warning" title="Não confunda com o MMC">
+        No <strong>MDC</strong>, só vale primo que divide <strong>os dois</strong> ao mesmo tempo. No <strong>MMC</strong>, vale primo que divide <strong>pelo menos um</strong>, e você continua até
+        tudo virar 1.
+    </app-callout>
+</app-page-section>
+
+<app-page-section title="5. Método 3 · Divisões sucessivas">
+    <p class="text-primary">
+        Divida o maior pelo menor. Depois divida o divisor pelo resto, e assim por diante. Quando o resto for <strong>zero</strong>, o último divisor é o MDC.
+    </p>
+    <div class="overflow-x-auto rounded-xl border border-border">
+        <table class="w-full text-center text-sm">
+            <thead class="bg-muted">
+                <tr>
+                    <th scope="col" class="px-3 py-2 font-bold text-primary">Divisão</th>
+                    <th scope="col" class="px-3 py-2 font-bold text-primary">Quociente</th>
+                    <th scope="col" class="px-3 py-2 font-bold text-primary">Resto</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-border font-mono">
+                @for (row of r.euclid.steps; track $index; let last = $last) {
+                <tr [class]="last ? 'bg-emerald-500/10' : ''">
+                    <td class="px-3 py-2 text-primary">{{ row.dividend }} ÷ <strong [class]="last ? 'text-emerald-700 dark:text-emerald-300' : ''">{{ row.divisor }}</strong></td>
+                    <td class="px-3 py-2 text-primary">{{ row.quotient }}</td>
+                    <td class="px-3 py-2 font-bold" [class]="row.remainder === 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-primary'">{{ row.remainder }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-primary">O resto deu zero quando dividimos por <strong>{{ r.gcd }}</strong>, então MDC = <strong>{{ r.gcd }}</strong>.</p>
+</app-page-section>
+}
+
+<app-page-section title="6. MDC ou MMC?">
+    <div class="grid gap-3 sm:grid-cols-2">
+        <div class="flex flex-col gap-1 rounded-xl border-2 border-emerald-500/40 bg-emerald-500/5 p-4">
+            <strong class="font-title text-lg text-emerald-700 dark:text-emerald-300">MDC · dividir</strong>
+            <p class="text-sm text-primary">Repartir em grupos iguais, o maior possível, sem sobra. O resultado é <strong>menor ou igual</strong> ao menor número.</p>
+            <p class="text-xs text-muted-foreground">Ex.: saquinhos de doces, cortar fitas, montar times.</p>
+        </div>
+        <div class="flex flex-col gap-1 rounded-xl border-2 border-sky-500/40 bg-sky-500/5 p-4">
+            <strong class="font-title text-lg text-sky-700 dark:text-sky-300">MMC · encontrar de novo</strong>
+            <p class="text-sm text-primary">Coisas que se repetem e voltam a acontecer juntas. O resultado é <strong>maior ou igual</strong> ao maior número.</p>
+            <p class="text-xs text-muted-foreground">Ex.: ônibus que saem juntos, remédios, luzes que piscam.</p>
+        </div>
+    </div>
+    <app-callout tone="tip" title="Truque para conferir">
+        Se você achou um MDC <strong>maior</strong> que um dos números, errou: o MDC nunca passa do menor número. Já o MMC nunca é menor que o maior número.
+    </app-callout>
+</app-page-section>
+
+<app-page-section title="7. Problemas resolvidos">
+    <div class="flex flex-col gap-4">
+        @for (problem of problems; track problem.title) {
+        <div class="flex flex-col gap-2 rounded-xl border-2 border-dashed border-blue-500/40 p-4">
+            <span class="flex items-center gap-2 text-xs font-extrabold tracking-wide text-blue-700 uppercase dark:text-blue-300">
+                <i class="ri-pencil-ruler-2-line text-base" aria-hidden="true"></i>{{ problem.title }}
+            </span>
+            <p class="font-semibold text-primary">{{ problem.statement }}</p>
+            <ol class="flex list-decimal flex-col gap-1 pl-6 text-sm text-primary marker:text-muted-foreground">
+                @for (line of problem.steps; track $index) {
+                <li>{{ line }}</li>
+                }
+            </ol>
+            <app-callout tone="success" title="Resposta">{{ problem.answer }}</app-callout>
+        </div>
+        }
+    </div>
+</app-page-section>
+
+<app-page-section title="Vídeos para revisar">
+    <p class="text-sm text-muted-foreground">Videoaulas do Portal da Matemática (OBMEP), feitas para o 6º ano. Precisam de internet.</p>
+    <div class="grid gap-4 md:grid-cols-2">
+        <app-video-embed videoId="8Ygmq398AfY" title="Máximo divisor comum" source="Portal da Matemática OBMEP" />
+        <app-video-embed videoId="0xrfG45Vh30" title="Mínimo múltiplo comum" source="Portal da Matemática OBMEP" />
+    </div>
+</app-page-section>

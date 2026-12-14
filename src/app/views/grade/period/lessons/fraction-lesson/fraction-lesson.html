@@ -82,7 +82,98 @@
     </div>
 </app-page-section>
 
-<app-page-section title="7. Fração de um valor">
+<app-page-section title="7. Método borboleta">
+    <p class="text-primary">
+        Um jeito rápido de <strong>somar ou subtrair</strong> frações com denominadores diferentes. Ele tem esse nome porque as multiplicações em cruz desenham uma
+        <strong>borboleta</strong>: duas asas, um corpo e as antenas.
+    </p>
+
+    <div class="grid gap-2 sm:grid-cols-2">
+        <div class="rounded-xl border border-pink-500/30 bg-pink-500/5 p-3 text-sm text-primary"><strong class="text-pink-700 dark:text-pink-300">Asas:</strong> multiplique em X (cruzado).</div>
+        <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-primary"><strong class="text-amber-700 dark:text-amber-300">Corpo:</strong> multiplique os denominadores (de baixo).</div>
+        <div class="rounded-xl border border-violet-500/30 bg-violet-500/5 p-3 text-sm text-primary sm:col-span-2"><strong class="text-violet-700 dark:text-violet-300">Antenas:</strong> some (ou subtraia) os resultados das asas. Esse é o novo numerador. Depois, simplifique se der.</div>
+    </div>
+
+    <h3 class="font-title text-lg font-bold text-primary">Assista passo a passo</h3>
+    <p class="text-sm text-muted-foreground">Toque em <strong>Play</strong> ou avance com as setas. Dá para trocar os números e a conta.</p>
+
+    <div class="flex flex-wrap items-end gap-2">
+        <label class="flex flex-col text-xs font-bold text-muted-foreground">Fração 1
+            <span class="flex items-center gap-1">
+                <input type="number" min="0" [max]="butterflyMax" inputmode="numeric" class="h-11 w-14 rounded-lg border border-border bg-background text-center text-base font-bold text-primary" [value]="bfA()" (input)="setButterfly('a', $event)" aria-label="Numerador da fração 1" />
+                <span class="text-lg text-primary">/</span>
+                <input type="number" min="1" [max]="butterflyMax" inputmode="numeric" class="h-11 w-14 rounded-lg border border-border bg-background text-center text-base font-bold text-primary" [value]="bfB()" (input)="setButterfly('b', $event)" aria-label="Denominador da fração 1" />
+            </span>
+        </label>
+        <div class="flex gap-1 pb-0.5" role="group" aria-label="Operação">
+            <button type="button" class="h-11 w-11 rounded-lg border-2 text-lg font-bold" [class]="bfOp() === '+' ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-primary'" [attr.aria-pressed]="bfOp() === '+'" (click)="setButterflyOp('+')">+</button>
+            <button type="button" class="h-11 w-11 rounded-lg border-2 text-lg font-bold" [class]="bfOp() === '-' ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-primary'" [attr.aria-pressed]="bfOp() === '-'" (click)="setButterflyOp('-')">−</button>
+        </div>
+        <label class="flex flex-col text-xs font-bold text-muted-foreground">Fração 2
+            <span class="flex items-center gap-1">
+                <input type="number" min="0" [max]="butterflyMax" inputmode="numeric" class="h-11 w-14 rounded-lg border border-border bg-background text-center text-base font-bold text-primary" [value]="bfC()" (input)="setButterfly('c', $event)" aria-label="Numerador da fração 2" />
+                <span class="text-lg text-primary">/</span>
+                <input type="number" min="1" [max]="butterflyMax" inputmode="numeric" class="h-11 w-14 rounded-lg border border-border bg-background text-center text-base font-bold text-primary" [value]="bfD()" (input)="setButterfly('d', $event)" aria-label="Denominador da fração 2" />
+            </span>
+        </label>
+    </div>
+
+    @let bf = butterfly();
+    @if (bf.error) {
+    <app-callout tone="warning" title="Confira os números">{{ bf.error }}</app-callout>
+    } @else {
+    @let show = bfShow();
+    <app-step-player [count]="bf.steps.length" [(index)]="bfStep">
+        <div class="flex flex-col items-center gap-3">
+            <svg viewBox="0 0 320 230" class="w-full max-w-sm" role="img" [attr.aria-label]="'Método borboleta para ' + bf.a + '/' + bf.b + ' ' + bf.op + ' ' + bf.c + '/' + bf.d">
+                <!-- asas -->
+                <ellipse cx="160" cy="118" rx="82" ry="24" transform="rotate(38.7 160 118)" class="transition-opacity duration-500" [attr.opacity]="show.left ? 1 : 0.12" fill="rgb(236 72 153 / 0.18)" stroke="rgb(236 72 153)" stroke-width="2.5" />
+                <ellipse cx="160" cy="118" rx="82" ry="24" transform="rotate(-38.7 160 118)" class="transition-opacity duration-500" [attr.opacity]="show.right ? 1 : 0.12" fill="rgb(139 92 246 / 0.18)" stroke="rgb(139 92 246)" stroke-width="2.5" />
+                <!-- corpo -->
+                <ellipse cx="160" cy="170" rx="13" ry="34" class="transition-opacity duration-500" [attr.opacity]="show.body ? 1 : 0.12" fill="rgb(245 158 11 / 0.25)" stroke="rgb(245 158 11)" stroke-width="2.5" />
+                <!-- antenas -->
+                <path d="M152 50 Q140 26 118 20 M168 50 Q180 26 202 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-muted-foreground transition-opacity duration-500" [attr.opacity]="show.antennas ? 1 : 0.12" />
+                <!-- frações -->
+                <g class="fill-current text-primary" font-weight="800" text-anchor="middle">
+                    <text x="105" y="90" font-size="30">{{ bf.a }}</text>
+                    <line x1="85" y1="104" x2="125" y2="104" stroke="currentColor" stroke-width="3" />
+                    <text x="105" y="140" font-size="30">{{ bf.b }}</text>
+                    <text x="160" y="124" font-size="30">{{ bf.op === "+" ? "+" : "−" }}</text>
+                    <text x="215" y="90" font-size="30">{{ bf.c }}</text>
+                    <line x1="195" y1="104" x2="235" y2="104" stroke="currentColor" stroke-width="3" />
+                    <text x="215" y="140" font-size="30">{{ bf.d }}</text>
+                </g>
+                <!-- resultados -->
+                <g font-weight="800" text-anchor="middle" font-size="18">
+                    <text x="62" y="40" fill="rgb(219 39 119)" class="transition-opacity duration-500" [attr.opacity]="show.left ? 1 : 0">{{ bf.a }}×{{ bf.d }}={{ bf.left }}</text>
+                    <text x="258" y="40" fill="rgb(124 58 237)" class="transition-opacity duration-500" [attr.opacity]="show.right ? 1 : 0">{{ bf.c }}×{{ bf.b }}={{ bf.right }}</text>
+                    <text x="160" y="224" fill="rgb(217 119 6)" class="transition-opacity duration-500" [attr.opacity]="show.body ? 1 : 0">{{ bf.b }}×{{ bf.d }}={{ bf.body }}</text>
+                </g>
+            </svg>
+
+            @if (show.antennas) {
+            <p class="rounded-xl bg-muted px-4 py-2 text-center text-lg font-extrabold text-primary">
+                {{ bf.a }}/{{ bf.b }} {{ bf.op === "+" ? "+" : "−" }} {{ bf.c }}/{{ bf.d }} = {{ bf.left }} {{ bf.op === "+" ? "+" : "−" }} {{ bf.right }} / {{ bf.body }} = {{ bf.top }}/{{ bf.body }}
+                @if (show.simplify && bf.divisor > 1) { = <span class="text-emerald-600 dark:text-emerald-400">{{ bf.simpleTop }}/{{ bf.simpleBody }}</span> }
+            </p>
+            }
+            <div class="w-full text-center">
+                <strong class="text-primary">{{ bf.steps[bfStep()].title }}</strong>
+                <p class="text-primary">{{ bf.steps[bfStep()].text }}</p>
+            </div>
+        </div>
+    </app-step-player>
+    }
+
+    <app-callout tone="tip" title="Borboleta ou MMC?">
+        A borboleta sempre funciona, mas às vezes dá números grandes que precisam ser simplificados no final. Quando um denominador é múltiplo do outro (como 4 e 8), costuma ser mais rápido usar o MMC.
+    </app-callout>
+    <app-callout tone="remember" title="A borboleta também compara frações">
+        Para saber qual é maior entre 3/5 e 4/7, multiplique em X: 3 × 7 = 21 e 4 × 5 = 20. O lado com o número maior (21, da fração 3/5) é a fração maior. Então 3/5 &gt; 4/7.
+    </app-callout>
+</app-page-section>
+
+<app-page-section title="8. Fração de um valor">
     <p class="text-primary"><strong>Regra:</strong> divida pelo de baixo e multiplique pelo de cima. 3/4 de 20 → 20 ÷ 4 = <strong>5</strong> → 5 × 3 = <strong>15</strong>.</p>
     <div class="flex h-14 max-w-xl gap-1">
         @for (part of twenty; track part) {
@@ -95,7 +186,7 @@
 
 <section id="paula" class="flex scroll-mt-4 flex-col gap-3 rounded-2xl border-2 border-blue-600 bg-background p-4 sm:p-5">
     <span class="w-fit rounded-full bg-blue-500/10 px-2.5 py-1 text-xs font-bold text-blue-700 dark:text-blue-300">Questão 2 do Desafio</span>
-    <h2 class="font-title text-lg font-bold text-primary">8. Descobrir o total: o método da barra</h2>
+    <h2 class="font-title text-lg font-bold text-primary">9. Descobrir o total: o método da barra</h2>
     <p class="text-primary"><strong>Problema:</strong> Paula gastou 1/4 do seu dinheiro num livro e 1/2 num tênis. Sobraram R$ 30,00. Quanto ela tinha?</p>
     <ol class="flex flex-col gap-2 rounded-xl bg-muted/60 p-4 text-primary">
         <li>1. <strong>Desenhe o dinheiro todo</strong> como uma barra em partes iguais. O maior denominador é 4, então use 4 partes.</li>
@@ -126,7 +217,7 @@
     </p>
 </section>
 
-<app-page-section title="9. Fração, decimal e porcentagem">
+<app-page-section title="10. Fração, decimal e porcentagem">
     <div class="overflow-x-auto">
         <table class="w-full text-left text-sm text-primary">
             <thead class="text-xs uppercase text-muted-foreground">
@@ -173,7 +264,7 @@
     </div>
 </app-page-section>
 
-<app-page-section title="10. Laboratório de frações">
+<app-page-section title="11. Laboratório de frações">
     <p class="text-sm text-muted-foreground">Escolha o numerador e o denominador e veja o desenho, a leitura, a forma simplificada, o decimal e a porcentagem.</p>
     <div class="grid max-w-sm grid-cols-2 gap-3">
         <label class="flex flex-col gap-1 text-sm font-bold text-primary">
@@ -221,4 +312,19 @@
         </div>
         }
     </div>
+</app-page-section>
+
+<app-page-section title="Vídeos para revisar">
+    <p class="text-sm text-muted-foreground">Os vídeos abrem no YouTube dentro da página. Precisam de internet.</p>
+    <div class="grid gap-4 md:grid-cols-2">
+        <app-video-embed videoId="O7eLNYH5eQ0" title="Adição e subtração de frações" source="YouTube" />
+    </div>
+    <a
+        class="inline-flex items-center gap-2 self-start rounded-full border-2 border-primary px-4 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-primary-foreground"
+        href="https://www.youtube.com/results?search_query=m%C3%A9todo+borboleta+fra%C3%A7%C3%B5es+6%C2%BA+ano"
+        target="_blank"
+        rel="noopener"
+    >
+        <i class="ri-youtube-fill text-lg text-red-600" aria-hidden="true"></i> Mais vídeos sobre o método borboleta
+    </a>
 </app-page-section>
