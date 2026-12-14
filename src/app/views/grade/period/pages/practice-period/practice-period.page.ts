@@ -17,7 +17,7 @@ import { SubjectCard } from "../../components";
                 description="Rodadas de questões novas. As matérias marcadas como reforço têm mais questões, e cada resposta vem com explicação."
             />
 
-            <div role="tablist" aria-label="Rodadas" class="flex flex-wrap gap-2 border-b border-border pb-3" (keydown)="onKeydown($event)">
+            <div role="tablist" aria-label="Rodadas" class="flex flex-wrap gap-2 border-b border-border pb-3">
                 @for (item of rounds(); track item.round.id) {
                     @let active = item.round.id === current()?.round?.id;
                     <button
@@ -31,6 +31,7 @@ import { SubjectCard } from "../../components";
                         class="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         [class]="active ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-foreground hover:bg-muted'"
                         (click)="select(item.round.id)"
+                        (keydown)="onKeydown($event)"
                     >
                         {{ item.round.title }}
                         @if (item.finished === item.sets.length) {
