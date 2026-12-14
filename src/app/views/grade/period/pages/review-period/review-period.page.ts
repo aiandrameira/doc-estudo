@@ -2,13 +2,13 @@ import { AiAlertDialogService, AiButton, AiIcon } from "@aiandralves/ai-ui";
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { subjectMeta, SubjectPipe } from "@core/pipes";
-import { AiHeading, AppCallout } from "@core/ui";
+import { AiHeading, AppBackLink, AppCallout } from "@core/ui";
 import { TpSubject } from "@domain/enums";
 import { PeriodFacade, WrongAnswer } from "@infra/facades";
 
 @Component({
     selector: "app-review-period",
-    imports: [AiButton, AiIcon, AiHeading, AppCallout, RouterLink, SubjectPipe],
+    imports: [AiButton, AiIcon, AiHeading, AppBackLink, AppCallout, RouterLink, SubjectPipe],
     templateUrl: "./review-period.page.html",
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

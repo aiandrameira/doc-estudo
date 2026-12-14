@@ -1,15 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, viewChildren } from "@angular/core";
 import { Router } from "@angular/router";
-import { AiHeading } from "@core/ui";
+import { AiHeading, AppBackLink } from "@core/ui";
 import { PeriodFacade } from "@infra/facades";
 
 import { SubjectCard } from "../../components";
 
 @Component({
     selector: "app-practice-period",
-    imports: [AiHeading, SubjectCard],
+    imports: [AiHeading, AppBackLink, SubjectCard],
     template: `
         <div class="main">
+            <app-back-link [link]="base" label="Visão geral" />
             <ai-heading
                 icon="sparkling"
                 iconClass="text-amber-600"
