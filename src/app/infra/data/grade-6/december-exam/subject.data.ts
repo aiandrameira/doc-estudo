@@ -62,6 +62,7 @@ export const DECEMBER_EXAM_SUBJECTS: PeriodSubjectDto[] = [
                 description: "Divisibilidade por 2, 3, 5, 9 e 10, números primos, MMC e MDC em problemas",
                 priority: TpPriority.High,
                 study: STUDY_MULTIPLES,
+                lesson: TpLesson.Gcd,
             },
             {
                 title: "Frações",
