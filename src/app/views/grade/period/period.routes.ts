@@ -23,9 +23,27 @@ function childRoutes(period: PeriodDto): Route[] {
         },
         ...period.subjects.map(item => ({
             path: `subject/${item.subject}`,
-            title: subjectLabel(item.subject),
-            data: { breadcrumb: subjectLabel(item.subject), subjectId: item.subject },
-            loadComponent: () => import("./pages/subject-period/subject-period.page").then(c => c.SubjectPeriodPage),
+            data: { breadcrumb: subjectLabel(item.subject) },
+            children: [
+                {
+                    path: "",
+                    title: subjectLabel(item.subject),
+                    data: { subjectId: item.subject },
+                    loadComponent: () => import("./pages/subject-period/subject-period.page").then(c => c.SubjectPeriodPage),
+                },
+                ...item.topics.flatMap(topic =>
+                    topic.study
+                        ? [
+                              {
+                                  path: `topic/${topic.study.id}`,
+                                  title: topic.title,
+                                  data: { breadcrumb: topic.title, subjectId: item.subject, topicId: topic.study.id },
+                                  loadComponent: () => import("./pages/study-period/study-period.page").then(c => c.StudyPeriodPage),
+                              },
+                          ]
+                        : [],
+                ),
+            ],
         })),
         ...period.lessons.map(lesson => ({
             path: `lesson/${lesson.id}`,

@@ -91,6 +91,7 @@ export class PeriodFacade {
         const period = this.period();
         return [
             ...period.subjects.map(subject => ({ set: subject.quiz, source: "Questionário" })),
+            ...period.subjects.flatMap(subject => subject.topics.flatMap(topic => (topic.study ? [{ set: topic.study.quiz, source: `Estudo: ${topic.title}` }] : []))),
             ...period.lessons.map(lesson => ({ set: lesson.quiz, source: `Aula: ${lesson.title}` })),
             ...period.practices.flatMap(round => round.sets.map(set => ({ set, source: round.title }))),
             ...(period.exam ? [{ set: period.exam.quiz, source: "Simulado" }] : []),

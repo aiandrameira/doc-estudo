@@ -5,3 +5,4 @@ export * from "./result-card/result-card";
 export * from "./schedule-day/schedule-day";
 export * from "./subject-card/subject-card";
 export * from "./topic-list/topic-list";
+export * from "./study-block/study-block";

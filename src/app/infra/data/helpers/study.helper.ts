@@ -1,0 +1,49 @@
+import type { TpSubject } from "@domain/enums";
+import { OPTION_LETTERS, type OptionLetter, type QuestionDto, type StudyBlockDto, type StudyDto } from "@domain/schemas";
+
+type QuestionInput = Omit<QuestionDto, "id">;
+
+/** Cria uma questão; o id é dado pela posição em `makeStudy`. */
+export const q = (prompt: string, options: QuestionDto["options"], answer: OptionLetter, explanation: string): QuestionInput => ({
+    prompt,
+    options,
+    answer,
+    explanation,
+});
+
+/** Hash simples e estável (FNV-1a) para posicionar a resposta sempre no mesmo lugar. */
+function stableHash(text: string): number {
+    let hash = 2166136261;
+    for (const char of text) {
+        hash ^= char.charCodeAt(0);
+        hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+}
+
+/** Troca a alternativa correta de lugar para que as respostas não se concentrem numa letra só. */
+function balanceAnswer(question: QuestionInput, seed: string): QuestionInput {
+    const from = OPTION_LETTERS.indexOf(question.answer);
+    const to = stableHash(seed) % OPTION_LETTERS.length;
+    if (from === to) return question;
+    const options = [...question.options] as QuestionDto["options"];
+    [options[from], options[to]] = [options[to], options[from]];
+    return { ...question, options, answer: OPTION_LETTERS[to] };
+}
+
+/** Monta o conteúdo de estudo de um tópico com o questionário no final. */
+export function makeStudy(subject: TpSubject, data: { id: string; title: string; intro: string; blocks: StudyBlockDto[]; questions: QuestionInput[] }): StudyDto {
+    return {
+        id: data.id,
+        intro: data.intro,
+        blocks: data.blocks,
+        quiz: {
+            id: `study-${data.id}`,
+            title: `Questões · ${data.title}`,
+            subject,
+            isReinforcement: false,
+            sections: [],
+            questions: data.questions.map((question, index) => ({ id: String(index + 1), ...balanceAnswer(question, `${data.id}-${index}`) })),
+        },
+    };
+}
