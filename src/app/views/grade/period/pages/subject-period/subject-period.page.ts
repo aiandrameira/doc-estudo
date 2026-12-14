@@ -19,7 +19,7 @@ import { PageSection, Quiz, SubjectCard, TopicList } from "../../components";
                 </div>
 
                 @if (lessons().length) {
-                    <app-page-section title="Aulas especiais">
+                    <app-page-section title="Aulas interativas">
                         <p class="text-sm text-muted-foreground">Explicação passo a passo, com atividades interativas e questões no final.</p>
                         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             @for (item of lessons(); track item.lesson.id) {
@@ -29,16 +29,19 @@ import { PageSection, Quiz, SubjectCard, TopicList } from "../../components";
                                     [title]="item.lesson.title"
                                     [status]="item.status"
                                     [description]="item.lesson.quiz.questions.length + ' questões'"
-                                    [link]="base + '/lesson/' + item.lesson.id"
+                                    [link]="facade.lessonPath(item.lesson)"
                                 />
                             }
                         </div>
                     </app-page-section>
                 }
 
-                <app-page-section title="O que estudar">
+                <app-page-section title="Conteúdos">
                     @if (studyCount()) {
-                        <p class="text-sm text-muted-foreground">Toque em <strong>Estudar</strong> para ler a explicação com exemplos e fazer as questões do tópico.</p>
+                        <p class="text-sm text-muted-foreground">
+                            Toque em <strong>Estudar</strong> para ler a explicação com exemplos e fazer as questões do tópico. Alguns tópicos também têm uma
+                            <strong>Aula interativa</strong>.
+                        </p>
                     }
                     <app-topic-list [topics]="content.topics" [subjectPath]="subjectPath()" />
                 </app-page-section>
@@ -51,21 +54,21 @@ import { PageSection, Quiz, SubjectCard, TopicList } from "../../components";
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SubjectPeriodPage {
-    #facade = inject(PeriodFacade);
+    protected readonly facade = inject(PeriodFacade);
 
     readonly subjectId = input.required<TpSubject>();
 
-    protected readonly content = computed(() => this.#facade.period().subjects.find(item => item.subject === this.subjectId()) ?? null);
+    protected readonly content = computed(() => this.facade.period().subjects.find(item => item.subject === this.subjectId()) ?? null);
     protected readonly meta = computed(() => subjectMeta(this.subjectId()));
-    protected readonly subjectPath = computed(() => `${this.#facade.basePath}/subject/${this.subjectId()}`);
-    protected readonly base = this.#facade.basePath;
+    protected readonly subjectPath = computed(() => `${this.facade.basePath}/subject/${this.subjectId()}`);
+    protected readonly base = this.facade.basePath;
     protected readonly lessons = computed(() =>
-        this.#facade
+        this.facade
             .period()
-            .lessons.filter(lesson => lesson.subject === this.subjectId())
-            .map(lesson => ({ lesson, icon: tpLessonMap.get(lesson.id)?.icon, status: this.#facade.status(lesson.quiz) })),
+            .lessons.filter(lesson => lesson.subject === this.subjectId() && !this.content()?.topics.some(topic => topic.lesson === lesson.id))
+            .map(lesson => ({ lesson, icon: tpLessonMap.get(lesson.id)?.icon, status: this.facade.status(lesson.quiz) })),
     );
-    protected readonly studyCount = computed(() => this.content()?.topics.filter(topic => topic.study).length ?? 0);
+    protected readonly studyCount = computed(() => this.content()?.topics.filter(topic => topic.study || topic.lesson).length ?? 0);
 
     protected scrollToQuiz(): void {
         document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" });

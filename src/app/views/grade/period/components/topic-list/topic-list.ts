@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { PriorityPipe } from "@core/pipes";
-import { TopicDto } from "@domain/schemas";
+import type { LessonDto, TopicDto } from "@domain/schemas";
 import { PeriodFacade } from "@infra/facades";
 
 @Component({
@@ -21,20 +21,34 @@ import { PeriodFacade } from "@infra/facades";
                             <span class="text-sm text-muted-foreground">{{ topic.description }}</span>
                         </div>
                     </div>
-                    @if (topic.study; as study) {
-                        @let status = facade.status(study.quiz);
-                        <a
-                            [routerLink]="subjectPath() + '/topic/' + study.id"
-                            class="flex shrink-0 items-center justify-center gap-2 self-start rounded-full border-2 border-primary px-4 py-1.5 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:self-auto"
-                        >
-                            @if (status.graded) {
-                                <i class="ri-checkbox-circle-fill text-emerald-600" aria-hidden="true"></i>
-                                Estudado · {{ status.correct }}/{{ status.total }}
-                            } @else {
-                                <i class="ri-book-open-line" aria-hidden="true"></i>
-                                Estudar
+                    @let lesson = lessonOf(topic);
+                    @if (topic.study || lesson) {
+                        <div class="flex shrink-0 flex-wrap gap-2 sm:justify-end">
+                            @if (topic.study; as study) {
+                                @let status = facade.status(study.quiz);
+                                <a [routerLink]="subjectPath() + '/topic/' + study.id" [class]="actionClass">
+                                    @if (status.graded) {
+                                        <i class="ri-checkbox-circle-fill text-emerald-600" aria-hidden="true"></i>
+                                        Estudado · {{ status.correct }}/{{ status.total }}
+                                    } @else {
+                                        <i class="ri-book-open-line" aria-hidden="true"></i>
+                                        Estudar
+                                    }
+                                </a>
                             }
-                        </a>
+                            @if (lesson) {
+                                @let status = facade.status(lesson.quiz);
+                                <a [routerLink]="facade.lessonPath(lesson)" [class]="actionClass">
+                                    @if (status.graded) {
+                                        <i class="ri-checkbox-circle-fill text-emerald-600" aria-hidden="true"></i>
+                                        Aula · {{ status.correct }}/{{ status.total }}
+                                    } @else {
+                                        <i class="ri-play-circle-line" aria-hidden="true"></i>
+                                        Aula interativa
+                                    }
+                                </a>
+                            }
+                        </div>
                     }
                 </li>
             }
@@ -48,4 +62,11 @@ export class TopicList {
     readonly topics = input.required<TopicDto[]>();
     /** Caminho da matéria, ex.: `/grade/6/december-exam/subject/math`. */
     readonly subjectPath = input.required<string>();
+
+    protected readonly actionClass =
+        "flex items-center justify-center gap-2 rounded-full border-2 border-primary px-4 py-1.5 text-sm font-bold whitespace-nowrap text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+    protected lessonOf(topic: TopicDto): LessonDto | null {
+        return topic.lesson ? (this.facade.period().lessons.find(item => item.id === topic.lesson) ?? null) : null;
+    }
 }

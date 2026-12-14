@@ -1,29 +1,30 @@
 import type { SidenavGroup, SidenavItem } from "@core/ui";
-import { TpSubject, tpLessonMap, tpSubjectMap } from "@domain/enums";
+import { lessonPath } from "@core/utils";
+import { tpLessonMap, tpSubjectMap } from "@domain/enums";
 import type { GradeDto, PeriodDto } from "@domain/schemas";
 
 import { GRADES } from "../data";
 
 function periodItem(grade: GradeDto, period: PeriodDto): SidenavItem {
     const base = `/grade/${grade.id}/${period.id}`;
-    const lessonItem = (lesson: PeriodDto["lessons"][number]): SidenavItem => ({
-        icon: tpLessonMap.get(lesson.id)?.icon ?? "lightbulb",
-        label: lesson.title,
-        path: `${base}/lesson/${lesson.id}`,
-    });
-    const lessonItems = (subject: TpSubject): SidenavItem[] => period.lessons.filter(lesson => lesson.subject === subject).map(lessonItem);
-    // Aulas de matérias que não estão no período ficam num submenu próprio.
-    const looseLessons = period.lessons.filter(lesson => !period.subjects.some(item => item.subject === lesson.subject)).map(lessonItem);
-
-    // Cada matéria leva junto as suas aulas; sem aulas, vira um link direto.
-    const subjects: SidenavItem[] = period.subjects.map(item => {
-        const meta = tpSubjectMap.get(item.subject);
-        const path = `${base}/subject/${item.subject}`;
-        const lessons = lessonItems(item.subject);
-        const label = meta?.label ?? item.subject;
-        const icon = meta?.icon ?? "book-open";
-        return lessons.length ? { icon, label, children: [{ icon: "book-open" as const, label: "Resumo e questões", path }, ...lessons] } : { icon, label, path };
-    });
+    const subjects: SidenavItem[] = period.subjects.map(item => ({
+        icon: tpSubjectMap.get(item.subject)?.icon ?? "book-open",
+        label: tpSubjectMap.get(item.subject)?.label ?? item.subject,
+        path: `${base}/subject/${item.subject}`,
+    }));
+    // As aulas ficam dentro de "Conteúdos" da matéria; só as que não estão ligadas a nenhum tópico vão para o menu.
+    const linked = new Set(period.subjects.flatMap(item => item.topics.map(topic => topic.lesson)));
+    const looseLessons: SidenavItem[] = period.lessons
+        .filter(lesson => !linked.has(lesson.id))
+        .map(lesson => ({
+            icon: tpLessonMap.get(lesson.id)?.icon ?? "lightbulb",
+            label: lesson.title,
+            path: lessonPath(
+                base,
+                period.subjects.map(item => item.subject),
+                lesson,
+            ),
+        }));
 
     return {
         icon: "calendar",
@@ -40,7 +41,7 @@ function periodItem(grade: GradeDto, period: PeriodDto): SidenavItem {
     };
 }
 
-/** Menu gerado a partir dos dados: Ano → Período → páginas, com cada matéria agrupando as suas aulas. */
+/** Menu gerado a partir dos dados: Ano → Período → páginas. */
 export const SIDENAV_MODULES: SidenavGroup[] = [
     { label: "Geral", items: [{ icon: "home", label: "Início", path: "/", exact: true }] },
     {

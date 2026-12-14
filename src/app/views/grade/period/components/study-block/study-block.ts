@@ -1,17 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 import { RichTextPipe } from "@core/pipes";
+import { AppCallout } from "@core/ui";
 import type { SubjectTone } from "@domain/enums";
-import type { StudyBlockDto, StudyCalloutTone } from "@domain/schemas";
-
-const CALLOUTS: Record<StudyCalloutTone, { icon: string; label: string; classes: string }> = {
-    tip: { icon: "ri-lightbulb-flash-line", label: "Dica", classes: "border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-100" },
-    warning: { icon: "ri-error-warning-line", label: "Cuidado", classes: "border-red-500/40 bg-red-500/10 text-red-900 dark:text-red-100" },
-    remember: { icon: "ri-bookmark-3-line", label: "Para lembrar", classes: "border-sky-500/40 bg-sky-500/10 text-sky-900 dark:text-sky-100" },
-};
+import type { StudyBlockDto } from "@domain/schemas";
 
 @Component({
     selector: "app-study-block",
-    imports: [RichTextPipe],
+    imports: [AppCallout, RichTextPipe],
     template: `
         @let block = this.block();
         @switch (block.type) {
@@ -73,33 +68,24 @@ const CALLOUTS: Record<StudyCalloutTone, { icon: string; label: string; classes:
                 </div>
             }
             @case ("example") {
-                <div class="flex flex-col gap-2 rounded-xl border-2 border-dashed p-4" [class]="tone().border">
-                    <span class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide" [class]="tone().text">
+                <div class="flex flex-col gap-3 rounded-xl border border-border bg-muted/40 p-4">
+                    <span class="flex items-center gap-2 text-xs font-extrabold tracking-wide uppercase" [class]="tone().text">
                         <i class="ri-pencil-ruler-2-line text-base" aria-hidden="true"></i>
                         {{ block.title }}
                     </span>
-                    <p class="font-semibold leading-relaxed text-primary" [innerHTML]="block.statement | richText"></p>
+                    <p class="leading-relaxed font-semibold text-primary" [innerHTML]="block.statement | richText"></p>
                     @if (block.steps?.length) {
-                        <ol class="flex list-decimal flex-col gap-1 pl-6 text-sm marker:text-muted-foreground">
+                        <ol class="flex list-decimal flex-col gap-1 pl-6 text-sm marker:font-bold marker:text-muted-foreground">
                             @for (step of block.steps; track $index) {
                                 <li class="leading-relaxed" [innerHTML]="step | richText"></li>
                             }
                         </ol>
                     }
-                    <p class="rounded-lg px-3 py-2 text-sm font-bold" [class]="tone().soft">
-                        <span [class]="tone().text">Resposta:</span> <span [innerHTML]="block.answer | richText"></span>
-                    </p>
+                    <app-callout tone="success" title="Resposta"><span [innerHTML]="block.answer | richText"></span></app-callout>
                 </div>
             }
             @case ("callout") {
-                @let callout = callouts[block.tone];
-                <aside class="flex gap-3 rounded-xl border p-3.5" [class]="callout.classes">
-                    <i class="text-xl leading-none" [class]="callout.icon" aria-hidden="true"></i>
-                    <div class="flex flex-col gap-0.5 text-sm">
-                        <strong>{{ block.title ?? callout.label }}</strong>
-                        <p class="leading-relaxed" [innerHTML]="block.text | richText"></p>
-                    </div>
-                </aside>
+                <app-callout [tone]="block.tone" [title]="block.title"><span [innerHTML]="block.text | richText"></span></app-callout>
             }
         }
     `,
@@ -108,5 +94,4 @@ const CALLOUTS: Record<StudyCalloutTone, { icon: string; label: string; classes:
 export class StudyBlock {
     readonly block = input.required<StudyBlockDto>();
     readonly tone = input.required<SubjectTone>();
-    protected readonly callouts = CALLOUTS;
 }

@@ -53,7 +53,7 @@
                 [description]="lesson.lesson.description"
                 [icon]="lesson.icon"
                 [status]="lesson.status"
-                [link]="base + '/lesson/' + lesson.lesson.id"
+                [link]="facade.lessonPath(lesson.lesson)"
             />
             }
         </div>

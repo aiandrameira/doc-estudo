@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from "@angular/core";
-import { FractionBar } from "@core/ui";
+import { AppCallout, FractionBar } from "@core/ui";
 import { formatNumber, FRACTION_MAX, readFraction, simplifyFraction } from "@core/utils";
 
 import { PageSection } from "../../components";
@@ -20,7 +20,7 @@ const EMPTY_LAB: Omit<LabResult, "error"> = { numerator: 0, denominator: 1, read
 
 @Component({
     selector: "app-fraction-lesson",
-    imports: [FractionBar, PageSection],
+    imports: [AppCallout, FractionBar, PageSection],
     templateUrl: "./fraction-lesson.html",
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
