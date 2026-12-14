@@ -22,7 +22,7 @@ import { Quiz } from "../../components";
                     />
                     <div class="flex gap-2">
                         <a ai-button variant="outline" icon="book-open" [routerLink]="base + '/subject/' + data.set.subject">Resumo</a>
-                        <a ai-button variant="outline" icon="sparkling" [routerLink]="base + '/practice'">Rodadas</a>
+                        <a ai-button variant="outline" icon="sparkling" [routerLink]="base + '/practice'" [queryParams]="{ round: data.round.id }">Rodadas</a>
                     </div>
                 </div>
                 <app-quiz [set]="data.set" />
