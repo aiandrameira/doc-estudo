@@ -1,17 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 import { RichTextPipe } from "@core/pipes";
+import { AppCallout } from "@core/ui";
 import type { SubjectTone } from "@domain/enums";
-import type { StudyBlockDto, StudyCalloutTone } from "@domain/schemas";
-
-const CALLOUTS: Record<StudyCalloutTone, { icon: string; label: string; classes: string }> = {
-    tip: { icon: "ri-lightbulb-flash-line", label: "Dica", classes: "border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-100" },
-    warning: { icon: "ri-error-warning-line", label: "Cuidado", classes: "border-red-500/40 bg-red-500/10 text-red-900 dark:text-red-100" },
-    remember: { icon: "ri-bookmark-3-line", label: "Para lembrar", classes: "border-sky-500/40 bg-sky-500/10 text-sky-900 dark:text-sky-100" },
-};
+import type { StudyBlockDto } from "@domain/schemas";
 
 @Component({
     selector: "app-study-block",
-    imports: [RichTextPipe],
+    imports: [AppCallout, RichTextPipe],
     template: `
         @let block = this.block();
         @switch (block.type) {
@@ -86,24 +81,11 @@ const CALLOUTS: Record<StudyCalloutTone, { icon: string; label: string; classes:
                             }
                         </ol>
                     }
-                    <div class="flex gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-emerald-900 dark:text-emerald-100">
-                        <i class="ri-checkbox-circle-line text-xl leading-none" aria-hidden="true"></i>
-                        <div class="flex flex-col gap-0.5 text-sm">
-                            <strong>Resposta</strong>
-                            <p class="leading-relaxed" [innerHTML]="block.answer | richText"></p>
-                        </div>
-                    </div>
+                    <app-callout tone="success" title="Resposta"><span [innerHTML]="block.answer | richText"></span></app-callout>
                 </div>
             }
             @case ("callout") {
-                @let callout = callouts[block.tone];
-                <aside class="flex gap-3 rounded-xl border p-3.5" [class]="callout.classes">
-                    <i class="text-xl leading-none" [class]="callout.icon" aria-hidden="true"></i>
-                    <div class="flex flex-col gap-0.5 text-sm">
-                        <strong>{{ block.title ?? callout.label }}</strong>
-                        <p class="leading-relaxed" [innerHTML]="block.text | richText"></p>
-                    </div>
-                </aside>
+                <app-callout [tone]="block.tone" [title]="block.title"><span [innerHTML]="block.text | richText"></span></app-callout>
             }
         }
     `,
@@ -112,5 +94,4 @@ const CALLOUTS: Record<StudyCalloutTone, { icon: string; label: string; classes:
 export class StudyBlock {
     readonly block = input.required<StudyBlockDto>();
     readonly tone = input.required<SubjectTone>();
-    protected readonly callouts = CALLOUTS;
 }

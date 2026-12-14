@@ -1,6 +1,6 @@
-import { AiIcon } from "@aiandralves/ai-ui";
 import { ChangeDetectionStrategy, Component, computed, input, output } from "@angular/core";
 import { subjectMeta } from "@core/pipes";
+import { AppCallout } from "@core/ui";
 import { TpSubject } from "@domain/enums";
 import { OPTION_LETTERS, OptionLetter, QuestionDto } from "@domain/schemas";
 
@@ -10,7 +10,7 @@ const LETTER_BASE = "flex h-8 w-8 shrink-0 items-center justify-center rounded-f
 
 @Component({
     selector: "app-question-card",
-    imports: [AiIcon],
+    imports: [AppCallout],
     templateUrl: "./question-card.html",
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -28,6 +28,11 @@ export class QuestionCard {
     protected readonly tone = computed(() => subjectMeta(this.subject()).tone);
     protected readonly isCorrect = computed(() => this.answer() === this.question().answer);
     protected readonly correctOption = computed(() => this.question().options[OPTION_LETTERS.indexOf(this.question().answer)]);
+    protected readonly feedbackTitle = computed(() => {
+        if (this.isCorrect()) return "Você acertou!";
+        const key = `Gabarito: ${this.question().answer}) ${this.correctOption()}`;
+        return this.answer() ? key : `Sem resposta. ${key}`;
+    });
 
     protected optionClass(letter: OptionLetter): string {
         if (this.locked()) {
