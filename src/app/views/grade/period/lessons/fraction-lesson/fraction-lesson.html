@@ -154,7 +154,7 @@
             @if (show.antennas) {
             <p class="rounded-xl bg-muted px-4 py-2 text-center text-lg font-extrabold text-primary">
                 {{ bf.a }}/{{ bf.b }} {{ bf.op === "+" ? "+" : "−" }} {{ bf.c }}/{{ bf.d }} = {{ bf.left }} {{ bf.op === "+" ? "+" : "−" }} {{ bf.right }} / {{ bf.body }} = {{ bf.top }}/{{ bf.body }}
-                @if (show.simplify && bf.divisor > 1) { = <span class="text-emerald-600 dark:text-emerald-400">{{ bf.simpleTop }}/{{ bf.simpleBody }}</span> }
+                @if (show.simplify && (bf.divisor ?? 1) > 1) { = <span class="text-emerald-600 dark:text-emerald-400">{{ bf.simpleTop }}/{{ bf.simpleBody }}</span> }
             </p>
             }
             <div class="w-full text-center">
