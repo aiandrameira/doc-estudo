@@ -19,7 +19,7 @@ export const studyListBlockSchema = z.object({
 export const studyTableBlockSchema = z.object({
     type: z.literal("table"),
     title: z.string().min(1).optional(),
-    headers: z.array(z.string().min(1)).min(1),
+    headers: z.array(z.string()).min(1),
     rows: z.array(z.array(z.string())).min(1),
 });
 
