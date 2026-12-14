@@ -14,9 +14,9 @@ import { BeforeChristLesson, FractionLesson, RomanNumeralLesson } from "../../le
     template: `
         @if (lesson(); as lesson) {
             <div class="main">
-                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <ai-heading [icon]="icon()" [iconClass]="meta().tone.text" [title]="lesson.title" [description]="lesson.description" />
-                    <ai-button icon="arrow-down" variant="outline" class="self-start sm:self-auto" (click)="scrollToQuiz()">Ir para as questões</ai-button>
+                <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                    <ai-heading class="min-w-0 md:flex-1" [icon]="icon()" [iconClass]="meta().tone.text" [title]="lesson.title" [description]="lesson.description" />
+                    <ai-button icon="arrow-down" variant="outline" class="shrink-0 self-start whitespace-nowrap" (click)="scrollToQuiz()">Ir para as questões</ai-button>
                 </div>
 
                 @switch (lesson.id) {

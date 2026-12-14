@@ -6,11 +6,11 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
     imports: [AiIcon],
     template: `
         <div class="flex flex-col gap-y-0.5">
-            <div class="flex items-center gap-x-2">
+            <div class="flex items-start gap-x-2">
                 @if (icon()) {
-                    <ai-icon [icon]="icon()!" size="xl" [class]="iconClass()" />
+                    <ai-icon [icon]="icon()!" size="xl" class="mt-0.5 shrink-0" [class]="iconClass()" />
                 }
-                <h1 class="font-title text-2xl font-semibold text-primary">
+                <h1 class="min-w-0 font-title text-xl font-semibold text-balance text-primary sm:text-2xl">
                     {{ title() }}
                 </h1>
             </div>

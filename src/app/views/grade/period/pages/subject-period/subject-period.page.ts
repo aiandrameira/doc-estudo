@@ -13,9 +13,9 @@ import { PageSection, Quiz, TopicList } from "../../components";
     template: `
         @if (content(); as content) {
             <div class="main">
-                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <ai-heading [icon]="meta().icon" [iconClass]="meta().tone.text" [title]="meta().label" [description]="content.summary" />
-                    <ai-button icon="arrow-down" variant="outline" class="self-start sm:self-auto" (click)="scrollToQuiz()">Ir para as questões</ai-button>
+                <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                    <ai-heading class="min-w-0 md:flex-1" [icon]="meta().icon" [iconClass]="meta().tone.text" [title]="meta().label" [description]="content.summary" />
+                    <ai-button icon="arrow-down" variant="outline" class="shrink-0 self-start whitespace-nowrap" (click)="scrollToQuiz()">Ir para as questões</ai-button>
                 </div>
 
                 <app-page-section title="O que estudar">

@@ -1,23 +1,30 @@
-import type { SidenavGroup } from "@core/ui";
+import type { SidenavGroup, SidenavItem } from "@core/ui";
 import { tpLessonMap, tpSubjectMap } from "@domain/enums";
-import type { GradeDto } from "@domain/schemas";
+import type { GradeDto, PeriodDto } from "@domain/schemas";
 
 import { GRADES } from "../data";
 
-function periodGroup(grade: GradeDto, periodIndex: number): SidenavGroup {
-    const period = grade.periods[periodIndex];
+function periodItem(grade: GradeDto, period: PeriodDto): SidenavItem {
     const base = `/grade/${grade.id}/${period.id}`;
+    const subjects: SidenavItem[] = period.subjects.map(item => ({
+        icon: tpSubjectMap.get(item.subject)?.icon ?? "book-open",
+        label: tpSubjectMap.get(item.subject)?.label ?? item.subject,
+        path: `${base}/subject/${item.subject}`,
+    }));
+    const lessons: SidenavItem[] = period.lessons.map(lesson => ({
+        icon: tpLessonMap.get(lesson.id)?.icon ?? "lightbulb",
+        label: lesson.title,
+        path: `${base}/lesson/${lesson.id}`,
+    }));
+
     return {
-        label: `${grade.title} · ${period.title}`,
-        items: [
+        icon: "calendar",
+        label: period.title,
+        children: [
             { icon: "dashboard", label: "Visão geral", path: base, exact: true },
             { icon: "calendar-check", label: "Cronograma", path: `${base}/schedule` },
-            ...period.subjects.map(item => ({
-                icon: tpSubjectMap.get(item.subject)?.icon ?? "book-open",
-                label: tpSubjectMap.get(item.subject)?.label ?? item.subject,
-                path: `${base}/subject/${item.subject}`,
-            })),
-            ...period.lessons.map(lesson => ({ icon: tpLessonMap.get(lesson.id)?.icon ?? "lightbulb", label: lesson.title, path: `${base}/lesson/${lesson.id}` })),
+            ...(subjects.length ? [{ icon: "book-open" as const, label: "Matérias", children: subjects }] : []),
+            ...(lessons.length ? [{ icon: "lightbulb" as const, label: "Aulas", children: lessons }] : []),
             ...(period.exam ? [{ icon: "timer" as const, label: "Simulado", path: `${base}/exam` }] : []),
             ...(period.practices.length ? [{ icon: "sparkling" as const, label: "Treino extra", path: `${base}/practice` }] : []),
             { icon: "error-warning", label: "Revisar erros", path: `${base}/review` },
@@ -25,7 +32,15 @@ function periodGroup(grade: GradeDto, periodIndex: number): SidenavGroup {
     };
 }
 
+/** Menu gerado a partir dos dados: Ano → Período → páginas (com Matérias e Aulas como submenus). */
 export const SIDENAV_MODULES: SidenavGroup[] = [
     { label: "Geral", items: [{ icon: "home", label: "Início", path: "/", exact: true }] },
-    ...GRADES.flatMap(grade => grade.periods.map((_, index) => periodGroup(grade, index))),
+    {
+        label: "Estudos",
+        items: GRADES.map(grade => ({
+            icon: "graduation-cap" as const,
+            label: grade.title,
+            children: grade.periods.map(period => periodItem(grade, period)),
+        })),
+    },
 ];
