@@ -274,6 +274,7 @@ export const DECEMBER_EXAM_SUBJECTS: PeriodSubjectDto[] = [
                 description: "Homogênea e heterogênea; filtração, decantação, evaporação, destilação, catação, imantação",
                 priority: TpPriority.High,
                 study: STUDY_MIXTURES,
+                lesson: TpLesson.Mixtures,
             },
             {
                 title: "Transformações da matéria",
