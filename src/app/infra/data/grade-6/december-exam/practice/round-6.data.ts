@@ -4,7 +4,7 @@ import type { PracticeRoundDto } from "@domain/schemas";
 export const PRACTICE_ROUND_6: PracticeRoundDto = {
     id: "round-6",
     title: "Rodada 6 · Desafio",
-    isNew: true,
+    isNew: false,
     sets: [
         {
             id: "round-6-science",
