@@ -1,7 +1,7 @@
 import type { TpSubject } from "@domain/enums";
 import { OPTION_LETTERS, type OptionLetter, type QuestionDto, type StudyBlockDto, type StudyDto } from "@domain/schemas";
 
-type QuestionInput = Omit<QuestionDto, "id">;
+export type QuestionInput = Omit<QuestionDto, "id">;
 
 /** Cria uma questão; o id é dado pela posição em `makeStudy`. */
 export const q = (prompt: string, options: QuestionDto["options"], answer: OptionLetter, explanation: string): QuestionInput => ({
@@ -22,7 +22,7 @@ function stableHash(text: string): number {
 }
 
 /** Troca a alternativa correta de lugar para que as respostas não se concentrem numa letra só. */
-function balanceAnswer(question: QuestionInput, seed: string): QuestionInput {
+export function balanceAnswer(question: QuestionInput, seed: string): QuestionInput {
     const from = OPTION_LETTERS.indexOf(question.answer);
     const to = stableHash(seed) % OPTION_LETTERS.length;
     if (from === to) return question;
