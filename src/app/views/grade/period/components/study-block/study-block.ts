@@ -73,22 +73,26 @@ const CALLOUTS: Record<StudyCalloutTone, { icon: string; label: string; classes:
                 </div>
             }
             @case ("example") {
-                <div class="flex flex-col gap-2 rounded-xl border-2 border-dashed p-4" [class]="tone().border">
-                    <span class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide" [class]="tone().text">
+                <div class="flex flex-col gap-3 rounded-xl border border-border bg-muted/40 p-4">
+                    <span class="flex items-center gap-2 text-xs font-extrabold tracking-wide uppercase" [class]="tone().text">
                         <i class="ri-pencil-ruler-2-line text-base" aria-hidden="true"></i>
                         {{ block.title }}
                     </span>
-                    <p class="font-semibold leading-relaxed text-primary" [innerHTML]="block.statement | richText"></p>
+                    <p class="leading-relaxed font-semibold text-primary" [innerHTML]="block.statement | richText"></p>
                     @if (block.steps?.length) {
-                        <ol class="flex list-decimal flex-col gap-1 pl-6 text-sm marker:text-muted-foreground">
+                        <ol class="flex list-decimal flex-col gap-1 pl-6 text-sm marker:font-bold marker:text-muted-foreground">
                             @for (step of block.steps; track $index) {
                                 <li class="leading-relaxed" [innerHTML]="step | richText"></li>
                             }
                         </ol>
                     }
-                    <p class="rounded-lg px-3 py-2 text-sm font-bold" [class]="tone().soft">
-                        <span [class]="tone().text">Resposta:</span> <span [innerHTML]="block.answer | richText"></span>
-                    </p>
+                    <div class="flex gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-emerald-900 dark:text-emerald-100">
+                        <i class="ri-checkbox-circle-line text-xl leading-none" aria-hidden="true"></i>
+                        <div class="flex flex-col gap-0.5 text-sm">
+                            <strong>Resposta</strong>
+                            <p class="leading-relaxed" [innerHTML]="block.answer | richText"></p>
+                        </div>
+                    </div>
                 </div>
             }
             @case ("callout") {

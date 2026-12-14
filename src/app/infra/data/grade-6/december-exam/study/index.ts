@@ -3,3 +3,8 @@ export * from "./history.study";
 export * from "./math.study";
 export * from "./portuguese.study";
 export * from "./science.study";
+export * from "./geography-extra.study";
+export * from "./history-extra.study";
+export * from "./math-extra.study";
+export * from "./portuguese-extra.study";
+export * from "./science-extra.study";
