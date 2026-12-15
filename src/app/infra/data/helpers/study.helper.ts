@@ -9,7 +9,7 @@ export const q = (
     options: QuestionDto["options"],
     answer: OptionLetter,
     explanation: string,
-    extra: Pick<QuestionDto, "figure" | "table"> = {},
+    extra: Pick<QuestionDto, "figure" | "table" | "passage"> = {},
 ): QuestionInput => ({
     prompt,
     options,

@@ -77,6 +77,7 @@ export const DECEMBER_EXAM_SUBJECTS: PeriodSubjectDto[] = [
                 description: "Converter comprimento (km, m, cm), massa (kg, g), capacidade (L, mL) e tempo; perímetro e área de quadrado e retângulo",
                 priority: TpPriority.Medium,
                 study: STUDY_MEASURES,
+                lesson: TpLesson.LengthPerimeter,
             },
             {
                 title: "Geometria",

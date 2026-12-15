@@ -6,11 +6,11 @@ import { TpLesson, tpLessonMap } from "@domain/enums";
 import { PeriodFacade } from "@infra/facades";
 
 import { Quiz } from "../../components";
-import { BeforeChristLesson, FractionLesson, GcdLesson, MixturesLesson, RomanNumeralLesson } from "../../lessons";
+import { BeforeChristLesson, FractionLesson, GcdLesson, LengthPerimeterLesson, MixturesLesson, RomanNumeralLesson } from "../../lessons";
 
 @Component({
     selector: "app-lesson-period",
-    imports: [AiButton, AiHeading, AppBackLink, Quiz, FractionLesson, RomanNumeralLesson, BeforeChristLesson, MixturesLesson, GcdLesson],
+    imports: [AiButton, AiHeading, AppBackLink, Quiz, FractionLesson, RomanNumeralLesson, BeforeChristLesson, MixturesLesson, GcdLesson, LengthPerimeterLesson],
     template: `
         @if (lesson(); as lesson) {
             <div class="main">
@@ -35,6 +35,9 @@ import { BeforeChristLesson, FractionLesson, GcdLesson, MixturesLesson, RomanNum
                     }
                     @case (lessons.Gcd) {
                         <app-gcd-lesson />
+                    }
+                    @case (lessons.LengthPerimeter) {
+                        <app-length-perimeter-lesson />
                     }
                 }
 

@@ -6,6 +6,7 @@ export enum TpLesson {
     BeforeChrist = "before-christ",
     Mixtures = "mixtures",
     Gcd = "gcd",
+    LengthPerimeter = "length-perimeter",
 }
 
 export const tpLessonMap = new Map<TpLesson, { label: string; icon: AiIconType }>([
@@ -14,4 +15,5 @@ export const tpLessonMap = new Map<TpLesson, { label: string; icon: AiIconType }
     [TpLesson.BeforeChrist, { label: "Datas a.C.", icon: "history" }],
     [TpLesson.Mixtures, { label: "Misturas", icon: "flask" }],
     [TpLesson.Gcd, { label: "MDC", icon: "calculator" }],
+    [TpLesson.LengthPerimeter, { label: "Comprimento e perímetro", icon: "ruler" }],
 ]);

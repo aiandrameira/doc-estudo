@@ -1,0 +1,248 @@
+<app-page-section title="1. As unidades de comprimento">
+    <p class="text-primary">
+        Para medir distâncias usamos o <strong>metro (m)</strong>. Para distâncias grandes, como entre cidades, usamos o <strong>quilômetro (km)</strong>. Para coisas pequenas,
+        o <strong>centímetro (cm)</strong> e o <strong>milímetro (mm)</strong>.
+    </p>
+    <p class="text-primary">Pense numa <strong>escadinha</strong>: cada degrau vale <strong>10 vezes</strong> o degrau de baixo.</p>
+
+    <div class="flex items-end gap-1 overflow-x-auto pb-1" aria-label="Escadinha das unidades, do quilômetro ao milímetro">
+        @for (unit of units; track unit.id; let i = $index) {
+        <div
+            class="flex min-w-12 flex-1 flex-col items-center justify-start rounded-t-lg border-2 px-1 pt-2 text-center"
+            [style.height.px]="40 + (units.length - i) * 16"
+            [class]="unit.id === 'km' || unit.id === 'm' || unit.id === 'cm' || unit.id === 'mm' ? 'border-blue-500 bg-blue-500/10' : 'border-border bg-muted'"
+        >
+            <strong class="text-lg text-primary">{{ unit.id }}</strong>
+            <span class="hidden text-[10px] leading-tight text-muted-foreground sm:block">{{ unit.name }}</span>
+        </div>
+        }
+    </div>
+    <div class="grid gap-2 sm:grid-cols-2">
+        <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm text-primary">
+            <strong class="text-emerald-700 dark:text-emerald-300">Descendo a escada (para uma unidade menor):</strong> multiplique por 10 a cada degrau.
+        </div>
+        <div class="rounded-xl border border-orange-500/30 bg-orange-500/5 p-3 text-sm text-primary">
+            <strong class="text-orange-700 dark:text-orange-300">Subindo a escada (para uma unidade maior):</strong> divida por 10 a cada degrau.
+        </div>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl border border-border">
+        <table class="w-full text-center text-sm">
+            <caption class="bg-muted px-3 py-1.5 text-xs font-bold text-muted-foreground">As que mais caem na prova</caption>
+            <tbody class="divide-y divide-border">
+                <tr><td class="px-3 py-2 font-bold text-primary">1 km = 1 000 m</td><td class="px-3 py-2 text-muted-foreground">3 degraus: × 10 × 10 × 10</td></tr>
+                <tr><td class="px-3 py-2 font-bold text-primary">1 m = 100 cm</td><td class="px-3 py-2 text-muted-foreground">2 degraus: × 10 × 10</td></tr>
+                <tr><td class="px-3 py-2 font-bold text-primary">1 cm = 10 mm</td><td class="px-3 py-2 text-muted-foreground">1 degrau: × 10</td></tr>
+                <tr><td class="px-3 py-2 font-bold text-primary">1 m = 1 000 mm</td><td class="px-3 py-2 text-muted-foreground">3 degraus</td></tr>
+                <tr><td class="px-3 py-2 font-bold text-primary">meio km = 0,5 km = 500 m</td><td class="px-3 py-2 text-muted-foreground">metade de 1 000</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <app-callout tone="tip" title="O truque da vírgula">
+        Multiplicar por 10, 100 ou 1 000 é andar a vírgula 1, 2 ou 3 casas para a <strong>direita</strong>: 2,5 km × 1 000 = 2 500 m. Dividir é andar para a <strong>esquerda</strong>: 350 m ÷ 1 000 = 0,35 km.
+    </app-callout>
+</app-page-section>
+
+<app-page-section title="2. Conversor passo a passo">
+    <p class="text-sm text-muted-foreground">Digite um valor, escolha as unidades e veja quantos degraus a conta anda.</p>
+    <div class="flex flex-wrap items-end gap-2">
+        <label class="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+            Valor
+            <input type="text" inputmode="decimal" class="h-11 w-24 rounded-lg border border-border bg-background text-center text-lg font-bold text-primary" [value]="formatNumber(value())" (change)="setValue($event)" />
+        </label>
+        <label class="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+            De
+            <select class="h-11 rounded-lg border border-border bg-background px-2 text-base font-bold text-primary" [value]="from()" (change)="setFrom($event)">
+                @for (unit of units; track unit.id) {
+                <option [value]="unit.id">{{ unit.id }}</option>
+                }
+            </select>
+        </label>
+        <button type="button" class="flex h-11 w-11 items-center justify-center rounded-lg border border-border text-primary hover:bg-primary/10" aria-label="Trocar as unidades" (click)="swap()">
+            <i class="ri-arrow-left-right-line text-lg" aria-hidden="true"></i>
+        </button>
+        <label class="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+            Para
+            <select class="h-11 rounded-lg border border-border bg-background px-2 text-base font-bold text-primary" [value]="to()" (change)="setTo($event)">
+                @for (unit of units; track unit.id) {
+                <option [value]="unit.id">{{ unit.id }}</option>
+                }
+            </select>
+        </label>
+    </div>
+
+    @if (conversion(); as c) {
+    <div class="flex items-end gap-1 overflow-x-auto" aria-hidden="true">
+        @for (unit of units; track unit.id; let i = $index) {
+        <div
+            class="flex min-w-10 flex-1 items-center justify-center rounded-lg border-2 py-2 text-sm font-bold transition-colors"
+            [class]="i === c.fromIndex ? 'border-blue-600 bg-blue-600 text-white' : i === c.toIndex ? 'border-emerald-600 bg-emerald-600 text-white' : inRange(i) ? 'border-amber-500 bg-amber-500/15 text-primary' : 'border-border text-muted-foreground'"
+        >
+            {{ unit.id }}
+        </div>
+        }
+    </div>
+    <div class="rounded-xl bg-muted p-4 text-center">
+        @if (c.direction === "same") {
+        <p class="text-primary">É a mesma unidade: o valor não muda.</p>
+        } @else {
+        <p class="text-sm text-primary">
+            {{ c.direction === "down" ? "Descemos" : "Subimos" }} <strong>{{ c.steps }} {{ c.steps === 1 ? "degrau" : "degraus" }}</strong>, então
+            {{ c.direction === "down" ? "multiplicamos" : "dividimos" }}: <strong>{{ c.operation }}</strong>.
+        </p>
+        }
+        <p class="mt-1 text-xl font-extrabold text-primary">
+            {{ formatNumber(c.value, 6) }} {{ from() }} = <span class="text-emerald-700 dark:text-emerald-300">{{ formatNumber(c.result, 6) }} {{ to() }}</span>
+        </p>
+    </div>
+    } @else {
+    <app-callout tone="warning" title="Confira o valor">Digite um número positivo, como 2,5 ou 350.</app-callout>
+    }
+</app-page-section>
+
+<app-page-section title="3. O que é perímetro">
+    <p class="text-primary">
+        <strong>Perímetro</strong> é a medida do <strong>contorno</strong> de uma figura: a soma de <strong>todos os lados</strong>. É o tamanho da cerca em volta de um terreno ou da fita
+        em volta de um quadro.
+    </p>
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Escolha a figura">
+        @for (item of shapes; track item.id) {
+        <button
+            type="button"
+            class="min-h-10 rounded-full border-2 px-4 text-sm font-bold transition-colors"
+            [class]="item.id === shapeId() ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-primary hover:bg-primary/10'"
+            [attr.aria-pressed]="item.id === shapeId()"
+            (click)="chooseShape(item.id)"
+        >
+            {{ item.name }}
+        </button>
+        }
+    </div>
+
+    <app-step-player [count]="shapeSteps()" [(index)]="shapeStep">
+        <div class="flex flex-col items-center gap-3">
+            <svg viewBox="0 0 360 230" class="w-full max-w-sm" role="img" [attr.aria-label]="shape().name + ' com perímetro de ' + formatNumber(total()) + ' ' + shape().unit">
+                @for (item of shape().sides; track $index; let i = $index) {
+                <line
+                    [attr.x1]="item.x1"
+                    [attr.y1]="item.y1"
+                    [attr.x2]="item.x2"
+                    [attr.y2]="item.y2"
+                    stroke-linecap="round"
+                    class="transition-all duration-500"
+                    [attr.stroke]="i < shapeStep() ? '#2563eb' : '#94a3b8'"
+                    [attr.stroke-width]="i === shapeStep() - 1 ? 9 : i < shapeStep() ? 6 : 4"
+                />
+                <text [attr.x]="item.lx" [attr.y]="item.ly" text-anchor="middle" font-size="15" font-weight="800" [attr.fill]="i < shapeStep() ? '#1d4ed8' : '#475569'">{{ item.label }}</text>
+                }
+            </svg>
+            <p class="rounded-xl bg-blue-500/10 px-4 py-2 text-center text-lg font-extrabold text-blue-800 dark:text-blue-200">
+                Soma: {{ formatNumber(partial()) }} {{ shape().unit }}
+            </p>
+            <p class="text-center text-primary">{{ shapeText() }}</p>
+        </div>
+    </app-step-player>
+</app-page-section>
+
+<app-page-section title="4. Calculadora do terreno">
+    <p class="text-sm text-muted-foreground">Mude as medidas e veja o perímetro, a cerca com portão e quantos metros de arame são precisos com várias voltas.</p>
+    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <label class="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+            Comprimento (m)
+            <input type="number" min="1" max="500" inputmode="decimal" class="h-11 rounded-lg border border-border bg-background text-center text-lg font-bold text-primary" [value]="lotLength()" (input)="setLot('length', $event)" />
+        </label>
+        <label class="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+            Largura (m)
+            <input type="number" min="1" max="500" inputmode="decimal" class="h-11 rounded-lg border border-border bg-background text-center text-lg font-bold text-primary" [value]="lotWidth()" (input)="setLot('width', $event)" />
+        </label>
+        <label class="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+            Portão (m)
+            <input type="number" min="0" inputmode="decimal" class="h-11 rounded-lg border border-border bg-background text-center text-lg font-bold text-primary" [value]="gate()" (input)="setLot('gate', $event)" />
+        </label>
+        <label class="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+            Voltas de arame
+            <input type="number" min="1" max="10" inputmode="numeric" class="h-11 rounded-lg border border-border bg-background text-center text-lg font-bold text-primary" [value]="rounds()" (input)="setLot('rounds', $event)" />
+        </label>
+    </div>
+
+    @if (lot(); as l) {
+    <div class="flex justify-center">
+        <svg viewBox="0 0 360 220" class="w-full max-w-sm" role="img" [attr.aria-label]="'Terreno de ' + l.length + ' por ' + l.width + ' metros'">
+            <rect [attr.x]="180 - l.w / 2" [attr.y]="110 - l.h / 2" [attr.width]="l.w" [attr.height]="l.h" fill="#dcfce7" stroke="#166534" stroke-width="4" stroke-dasharray="10 5" />
+            @if (l.gate > 0) {
+            <line [attr.x1]="180 - l.gatePx / 2" [attr.y1]="110 + l.h / 2" [attr.x2]="180 + l.gatePx / 2" [attr.y2]="110 + l.h / 2" stroke="#92400e" stroke-width="7" />
+            }
+            <text x="180" [attr.y]="110 - l.h / 2 - 8" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">{{ formatNumber(l.length) }} m</text>
+            <text [attr.x]="180 + l.w / 2 + 6" y="115" font-size="14" font-weight="800" fill="#166534">{{ formatNumber(l.width) }} m</text>
+        </svg>
+    </div>
+    <div class="grid gap-2 sm:grid-cols-3">
+        <div class="rounded-xl border border-border p-3 text-center">
+            <p class="text-xs font-bold text-muted-foreground">Perímetro</p>
+            <p class="text-lg font-extrabold text-primary">{{ formatNumber(l.perimeter) }} m</p>
+            <p class="text-xs text-muted-foreground">{{ formatNumber(l.length) }} + {{ formatNumber(l.width) }} + {{ formatNumber(l.length) }} + {{ formatNumber(l.width) }}</p>
+        </div>
+        <div class="rounded-xl border border-border p-3 text-center">
+            <p class="text-xs font-bold text-muted-foreground">Cerca (sem o portão)</p>
+            <p class="text-lg font-extrabold text-primary">{{ formatNumber(l.fence) }} m</p>
+            <p class="text-xs text-muted-foreground">{{ formatNumber(l.perimeter) }} − {{ formatNumber(l.gate) }}</p>
+        </div>
+        <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-center">
+            <p class="text-xs font-bold text-muted-foreground">Arame com {{ l.rounds }} {{ l.rounds === 1 ? "volta" : "voltas" }}</p>
+            <p class="text-lg font-extrabold text-emerald-800 dark:text-emerald-200">{{ formatNumber(l.wire) }} m</p>
+            <p class="text-xs text-muted-foreground">{{ formatNumber(l.fence) }} × {{ l.rounds }}</p>
+        </div>
+    </div>
+    <p class="text-center text-sm text-muted-foreground">Só para comparar: a <strong>área</strong> desse terreno é {{ formatNumber(l.length) }} × {{ formatNumber(l.width) }} = {{ formatNumber(l.area) }} m².</p>
+    } @else {
+    <app-callout tone="warning" title="Confira as medidas">Use medidas de 1 a 500 m, portão menor que o comprimento e de 1 a 10 voltas.</app-callout>
+    }
+</app-page-section>
+
+<app-page-section title="5. Pegadinhas da prova">
+    <div class="flex flex-col gap-3">
+        <app-callout tone="warning" title="Lado que não está escrito">
+            Em figuras como o “L”, alguns lados não têm a medida. Use os lados de frente: o lado de baixo (12 m) é igual à soma dos de cima (5 m + 7 m).
+        </app-callout>
+        <app-callout tone="warning" title="Unidades diferentes">Se um lado está em metros e outro em centímetros, converta <strong>antes</strong> de somar.</app-callout>
+        <app-callout tone="warning" title="Perímetro não é área">Perímetro <strong>soma</strong> os lados (m). Área <strong>multiplica</strong> comprimento por largura (m²).</app-callout>
+        <app-callout tone="warning" title="Voltas e portão">Duas voltas de arame: perímetro × 2. Com portão, tire a largura do portão antes.</app-callout>
+        <app-callout tone="tip" title="Polígono regular">Todos os lados iguais: perímetro = número de lados × medida do lado. Pentágono de 4 cm: 5 × 4 = 20 cm.</app-callout>
+    </div>
+</app-page-section>
+
+<app-page-section title="6. Problemas resolvidos">
+    <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-2 rounded-xl border-2 border-dashed border-blue-500/40 p-4">
+            <span class="text-xs font-extrabold tracking-wide text-blue-700 uppercase dark:text-blue-300">Figura em L</span>
+            <img src="/figures/medidas/figura-l-faltando.svg" alt="Figura em L com lados 5 m, 3 m, ?, ?, 12 m e 8 m." class="mx-auto w-full max-w-sm rounded-xl border border-border bg-white p-2" loading="lazy" />
+            <ol class="flex list-decimal flex-col gap-1 pl-6 text-sm text-primary">
+                <li>Lado horizontal que falta: 12 − 5 = <strong>7 m</strong>.</li>
+                <li>Lado vertical que falta: 8 − 3 = <strong>5 m</strong>.</li>
+                <li>Perímetro: 5 + 3 + 7 + 5 + 12 + 8 = <strong>40 m</strong>.</li>
+            </ol>
+            <app-callout tone="success" title="Resposta">O perímetro é 40 m.</app-callout>
+        </div>
+        <div class="flex flex-col gap-2 rounded-xl border-2 border-dashed border-blue-500/40 p-4">
+            <span class="text-xs font-extrabold tracking-wide text-blue-700 uppercase dark:text-blue-300">Voltas na quadra (m → km)</span>
+            <img src="/figures/medidas/quadra.svg" alt="Quadra retangular de 40 m por 20 m." class="mx-auto w-full max-w-sm rounded-xl border border-border bg-white p-2" loading="lazy" />
+            <p class="font-semibold text-primary">Lia deu 10 voltas correndo em torno da quadra. Quantos quilômetros ela correu?</p>
+            <ol class="flex list-decimal flex-col gap-1 pl-6 text-sm text-primary">
+                <li>Uma volta é o perímetro: 40 + 20 + 40 + 20 = 120 m.</li>
+                <li>10 voltas: 10 × 120 = 1 200 m.</li>
+                <li>Em km: 1 200 ÷ 1 000 = <strong>1,2 km</strong>.</li>
+            </ol>
+            <app-callout tone="success" title="Resposta">Lia correu 1,2 km.</app-callout>
+        </div>
+        <div class="flex flex-col gap-2 rounded-xl border-2 border-dashed border-blue-500/40 p-4">
+            <span class="text-xs font-extrabold tracking-wide text-blue-700 uppercase dark:text-blue-300">Trajeto com m e km misturados</span>
+            <img src="/figures/medidas/trajeto-escola.svg" alt="Trajeto da casa até a escola: 450 m, 1,2 km, 350 m e 0,5 km." class="mx-auto w-full max-w-sm rounded-xl border border-border bg-white p-2" loading="lazy" />
+            <ol class="flex list-decimal flex-col gap-1 pl-6 text-sm text-primary">
+                <li>Passe tudo para metros: 1,2 km = 1 200 m e 0,5 km = 500 m.</li>
+                <li>Some: 450 + 1 200 + 350 + 500 = 2 500 m.</li>
+                <li>Em km: 2 500 m = <strong>2,5 km</strong>.</li>
+            </ol>
+            <app-callout tone="success" title="Resposta">O trajeto tem 2 500 m, ou 2,5 km.</app-callout>
+        </div>
+    </div>
+</app-page-section>
