@@ -1,6 +1,6 @@
 import { computed, inject, Injectable } from "@angular/core";
 import { countdownLabel, daysBetween, formatShortDate, todayIso } from "@core/utils";
-import { tpPeriodMap } from "@domain/enums";
+import { TpPeriod, tpPeriodMap } from "@domain/enums";
 import { ContentService, ProgressService } from "@infra/services";
 
 export type PeriodSummary = {
@@ -38,8 +38,8 @@ export class HomeFacade {
                     title: period.title,
                     description: period.description,
                     type: tpPeriodMap.get(period.type) ?? "",
-                    dates: `${formatShortDate(period.startDate)} a ${formatShortDate(period.endDate)}`,
-                    countdown: period.examDate ? countdownLabel(daysBetween(todayIso(), period.examDate)) : "",
+                    dates: period.endDate ? `${formatShortDate(period.startDate)} a ${formatShortDate(period.endDate)}` : `Desde ${formatShortDate(period.startDate)}`,
+                    countdown: period.examDate ? countdownLabel(daysBetween(todayIso(), period.examDate)) : period.type === TpPeriod.Exam ? "Data da prova a definir" : "",
                     link: `/grade/${grade.id}/${period.id}`,
                     percent: activities.length ? Math.round((activities.filter(activity => done.has(activity.id)).length / activities.length) * 100) : 0,
                     questions,

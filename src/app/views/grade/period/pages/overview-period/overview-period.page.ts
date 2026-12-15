@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/c
 import { RouterLink } from "@angular/router";
 import { AiHeading, StatCard } from "@core/ui";
 import { countdownLabel, formatShortDate } from "@core/utils";
-import { tpLessonMap, tpSubjectMap } from "@domain/enums";
+import { TpPeriod, tpLessonMap, tpSubjectMap } from "@domain/enums";
 import { PeriodFacade } from "@infra/facades";
 
 import { SubjectCard } from "../../components";
@@ -21,7 +21,8 @@ export class OverviewPeriodPage {
 
     protected readonly countdown = computed(() => {
         const days = this.facade.daysUntilExam();
-        return days === null ? "" : countdownLabel(days);
+        if (days !== null) return countdownLabel(days);
+        return this.period().type === TpPeriod.Exam ? "Data da prova a definir" : "";
     });
     protected readonly examDate = computed(() => {
         const date = this.period().examDate;

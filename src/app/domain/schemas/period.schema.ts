@@ -13,7 +13,9 @@ export const periodSchema = z.object({
     description: z.string().min(1),
     type: z.enum(TpPeriod),
     startDate: z.iso.date(),
-    endDate: z.iso.date(),
+    /** Sem `endDate`, o período continua aberto. */
+    endDate: z.iso.date().optional(),
+    /** Sem `examDate`, a prova aparece como “data a definir”. */
     examDate: z.iso.date().optional(),
     tip: z.string().optional(),
     schedule: z.array(scheduleDaySchema),

@@ -6,7 +6,7 @@ import { makeRound, q } from "../../../helpers";
 export const PRACTICE_ROUND_12 = makeRound({
     id: "round-12",
     title: "Rodada 12 · Desafio final",
-    isNew: true,
+    isNew: false,
     sets: {
         [TpSubject.Math]: [
             q("Quanto é (8 + 2²) ÷ 3 + 5 × 2?", ["14", "18", "34", "10"], "A", "Potência: 2² = 4. Parênteses: 8 + 4 = 12. Depois 12 ÷ 3 = 4 e 5 × 2 = 10. Por fim 4 + 10 = 14."),
