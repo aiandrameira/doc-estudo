@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 260" font-family="Arial, Helvetica, sans-serif"><rect width="380" height="260" fill="#fff"/><circle cx="200" cy="130" r="95" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+<path d="M118 82 Q88 130 118 178" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<line x1="125" y1="88" x2="125" y2="112" stroke="#065f46" stroke-width="8"/><line x1="125" y1="148" x2="125" y2="172" stroke="#065f46" stroke-width="8"/>
+<ellipse cx="140" cy="130" rx="11" ry="26" fill="#fde68a" stroke="#a16207" stroke-width="2"/>
+<path d="M262 55 Q312 130 262 205" fill="none" stroke="#dc2626" stroke-width="7"/>
+<path d="M292 130 L345 135" stroke="#f59e0b" stroke-width="7"/>
+<g stroke="#111" stroke-width="1.5"><line x1="100" y1="128" x2="40" y2="70"/><line x1="125" y1="98" x2="70" y2="30"/><line x1="146" y1="140" x2="110" y2="235"/><line x1="290" y1="90" x2="340" y2="50"/></g>
+<g font-size="20" font-weight="bold"><circle cx="34" cy="64" r="13" fill="#fff" stroke="#111"/><text x="34" y="71" text-anchor="middle">1</text>
+<circle cx="64" cy="24" r="13" fill="#fff" stroke="#111"/><text x="64" y="31" text-anchor="middle">2</text>
+<circle cx="106" cy="244" r="13" fill="#fff" stroke="#111"/><text x="106" y="251" text-anchor="middle">3</text>
+<circle cx="348" cy="44" r="13" fill="#fff" stroke="#111"/><text x="348" y="51" text-anchor="middle">4</text></g></svg>
