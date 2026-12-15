@@ -2,7 +2,7 @@ import { TpLesson, TpPeriod, TpSubject } from "@domain/enums";
 import type { PeriodDto } from "@domain/schemas";
 
 import { DECEMBER_EXAM_FINAL } from "./exam.data";
-import { BEFORE_CHRIST_QUIZ, FRACTION_QUIZ, GCD_QUIZ, MIXTURES_QUIZ, ROMAN_NUMERAL_QUIZ } from "./lesson";
+import { BEFORE_CHRIST_QUIZ, FRACTION_QUIZ, GCD_QUIZ, LENGTH_PERIMETER_QUIZ, MIXTURES_QUIZ, ROMAN_NUMERAL_QUIZ } from "./lesson";
 import {
     PRACTICE_ROUND_1,
     PRACTICE_ROUND_2,
@@ -20,6 +20,7 @@ import {
     PRACTICE_ROUND_14,
     PRACTICE_ROUND_15,
     PRACTICE_ROUND_16,
+    PRACTICE_ROUND_17,
 } from "./practice";
 import { DECEMBER_EXAM_SCHEDULE } from "./schedule.data";
 import { DECEMBER_EXAM_SUBJECTS } from "./subject.data";
@@ -69,9 +70,17 @@ export const DECEMBER_EXAM: PeriodDto = {
             description: "Três métodos (listar divisores, decomposição simultânea e divisões sucessivas), animação passo a passo, calculadora e problemas.",
             quiz: GCD_QUIZ,
         },
+        {
+            id: TpLesson.LengthPerimeter,
+            subject: TpSubject.Math,
+            title: "Medidas de comprimento e perímetro",
+            description: "km, m, cm e mm na escadinha, conversor passo a passo, perímetro animado, calculadora do terreno com portão e voltas de arame.",
+            quiz: LENGTH_PERIMETER_QUIZ,
+        },
     ],
     exam: DECEMBER_EXAM_FINAL,
     practices: [
+        PRACTICE_ROUND_17,
         PRACTICE_ROUND_16,
         PRACTICE_ROUND_15,
         PRACTICE_ROUND_14,

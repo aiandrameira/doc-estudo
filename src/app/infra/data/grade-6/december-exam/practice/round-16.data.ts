@@ -8,7 +8,7 @@ const F = "/figures/ade";
 export const PRACTICE_ROUND_16 = makeRound({
     id: "round-16",
     title: "Rodada 16 · Estilo da prova (A.D.E.)",
-    isNew: true,
+    isNew: false,
     sets: {
         [TpSubject.Math]: [
             q(
