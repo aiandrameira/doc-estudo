@@ -3,12 +3,19 @@ import { OPTION_LETTERS, type OptionLetter, type QuestionDto, type StudyBlockDto
 
 export type QuestionInput = Omit<QuestionDto, "id">;
 
-/** Cria uma questão; o id é dado pela posição em `makeStudy`. */
-export const q = (prompt: string, options: QuestionDto["options"], answer: OptionLetter, explanation: string): QuestionInput => ({
+/** Cria uma questão; o id é dado pela posição. `extra` traz figura ou tabela, como nas provas. */
+export const q = (
+    prompt: string,
+    options: QuestionDto["options"],
+    answer: OptionLetter,
+    explanation: string,
+    extra: Pick<QuestionDto, "figure" | "table"> = {},
+): QuestionInput => ({
     prompt,
     options,
     answer,
     explanation,
+    ...extra,
 });
 
 /** Hash simples e estável (FNV-1a) para posicionar a resposta sempre no mesmo lugar. */
@@ -21,8 +28,12 @@ function stableHash(text: string): number {
     return hash >>> 0;
 }
 
+const SEQUENCE_LABEL = /^((I{1,3}|IV)|[A-D]|(Situação|Item|Copo|Figura) \d+)$/;
+
 /** Troca a alternativa correta de lugar para que as respostas não se concentrem numa letra só. */
 export function balanceAnswer(question: QuestionInput, seed: string): QuestionInput {
+    // Alternativas que são rótulos em sequência (I a IV, A a D, “Item 1”…) ficam na ordem original.
+    if (question.options.every(option => SEQUENCE_LABEL.test(option.trim()))) return question;
     const from = OPTION_LETTERS.indexOf(question.answer);
     const to = stableHash(seed) % OPTION_LETTERS.length;
     if (from === to) return question;

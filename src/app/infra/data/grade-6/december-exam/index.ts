@@ -19,6 +19,7 @@ import {
     PRACTICE_ROUND_13,
     PRACTICE_ROUND_14,
     PRACTICE_ROUND_15,
+    PRACTICE_ROUND_16,
 } from "./practice";
 import { DECEMBER_EXAM_SCHEDULE } from "./schedule.data";
 import { DECEMBER_EXAM_SUBJECTS } from "./subject.data";
@@ -71,6 +72,7 @@ export const DECEMBER_EXAM: PeriodDto = {
     ],
     exam: DECEMBER_EXAM_FINAL,
     practices: [
+        PRACTICE_ROUND_16,
         PRACTICE_ROUND_15,
         PRACTICE_ROUND_14,
         PRACTICE_ROUND_13,
