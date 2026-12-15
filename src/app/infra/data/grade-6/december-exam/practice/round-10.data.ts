@@ -6,7 +6,7 @@ import { makeRound, q } from "../../../helpers";
 export const PRACTICE_ROUND_10 = makeRound({
     id: "round-10",
     title: "Rodada 10 · Desafio",
-    isNew: true,
+    isNew: false,
     sets: {
         [TpSubject.Math]: [
             q("Quanto é 60 ÷ (4 + 2) × 3 − 5?", ["25", "5", "35", "15"], "A", "Parênteses: 4 + 2 = 6. Da esquerda para a direita: 60 ÷ 6 = 10 e 10 × 3 = 30. Por fim 30 − 5 = 25."),
